@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Whistleblower Psychosocial Support Library",
+  "schemaVersion": 1,
+  "description": "Annotated reading library of 166 resources on psychosocial support for AI safety and biosecurity whistleblowers — clinical evidence, moral injury, program design models, peer support, the AI-sector ecosystem, biosecurity disclosure channels, the CBRNE and first-responder trauma evidence base, climate and existential-risk distress, content-moderation and enforced-silence research, holistic security practice, and staff care. Searchable and filterable, with direct PDF links where full text is free.",
+  "mcpTools": [],
+  "mcpServerNames": []
+}
+</script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<title>Psychosocial Support for AI Safety &amp; Biosecurity Whistleblowers — Reading Library</title>
+<style>
+  :root{
+    --bg:#F5EDE5; --panel:#FBF7F1; --ink:#0F1E3D; --muted:#6F675B; --line:#E0D3C4;
+    --accent:#B54A32; --accent-soft:#F0E3D5;
+    --free:#48657D; --free-bg:#E4EAEF;
+    --pay:#B54A32; --pay-bg:#F5E4DB;
+    --web:#57758D; --web-bg:#E8ECF3;
+    --svc:#3A4A6B; --svc-bg:#E5E8EF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0F1E3D; --panel:#17284A; --ink:#F5EDE5; --muted:#A9B4C4; --line:#2A3B5E;
+      --accent:#E08A5F; --accent-soft:#22304F;
+      --free:#9DB3C6; --free-bg:#1B2A48;
+      --pay:#E08A5F; --pay-bg:#243252;
+      --web:#8FA6BD; --web-bg:#1A2947;
+      --svc:#C0C9DA; --svc-bg:#1E2C4C;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.7 'Lato',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-.02em;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:48px 24px 96px}
+  header{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:28px}
+  h1{
+    font-family:'Cormorant Garamond',Georgia,'Iowan Old Style',serif; font-weight:400;
+    font-size:clamp(36px,5.4vw,56px); line-height:1.1; margin:0 0 16px; letter-spacing:-.04em;
+  }
+  .sub{color:var(--muted);font-size:15.5px;max-width:64ch;margin:0}
+  .callout{
+    background:var(--accent-soft); border-left:3px solid var(--accent);
+    padding:14px 18px; margin:22px 0 0; border-radius:0 8px 8px 0;
+    font-size:14.5px; color:var(--ink);
+  }
+  .callout strong{font-weight:650}
+  .callout .lead{
+    display:block;font-weight:400;font-size:13px;line-height:1.4em;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+  }
+  .callout ol{margin:0;padding:0;list-style:none;counter-reset:cn}
+  .callout li{
+    counter-increment:cn;position:relative;padding-left:32px;
+    margin:0 0 12px;line-height:1.55;
+  }
+  .callout li:last-child{margin-bottom:0}
+  .callout li::before{
+    content:counter(cn);position:absolute;left:0;top:2px;
+    width:21px;height:21px;border-radius:50%;
+    background:var(--accent);color:var(--bg);
+    font-size:12px;font-weight:660;line-height:21px;text-align:center;
+    font-variant-numeric:tabular-nums;
+  }
+  .callout li > b:first-child{font-weight:650;display:block;margin-bottom:1px}
+  .controls{position:sticky;top:0;background:var(--bg);padding:16px 0 12px;z-index:10;border-bottom:1px solid var(--line);margin-bottom:24px}
+  #q{
+    width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:9px;
+    background:var(--panel);color:var(--ink);font-size:15px;font-family:inherit;
+  }
+  #q:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .chip{
+    border:1px solid var(--line);background:var(--panel);color:var(--muted);
+    padding:5px 12px;border-radius:99px;font-size:13px;cursor:pointer;
+    font-family:inherit;transition:all .12s ease;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .count{font-size:13px;color:var(--muted);margin-top:11px}
+  h2{
+    font-family:'Lato',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4em;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);margin:40px 0 16px;font-weight:400;
+  }
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:11px;
+    padding:19px 21px;margin-bottom:11px;
+  }
+  .card h3{font-family:'Cormorant Garamond',Georgia,'Iowan Old Style',serif;font-weight:600;margin:0 0 6px;font-size:22px;line-height:1.3;letter-spacing:-.04em}
+  .card h3 a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--accent);padding-bottom:1px}
+  .card h3 a:hover{color:var(--accent)}
+  .meta{font-size:13.5px;color:var(--muted);margin:0 0 9px}
+  .note{font-size:14.5px;margin:0 0 12px}
+  .links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .badge{font-size:11.5px;padding:3px 9px;border-radius:99px;font-weight:600;letter-spacing:.02em}
+  .b-free{color:var(--free);background:var(--free-bg)}
+  .b-pay{color:var(--pay);background:var(--pay-bg)}
+  .b-web{color:var(--web);background:var(--web-bg)}
+  .b-svc{color:var(--svc);background:var(--svc-bg)}
+  .btn{
+    font-size:13px;padding:5px 12px;border-radius:7px;text-decoration:none;
+    border:1px solid var(--line);color:var(--muted);background:transparent;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-pdf{border-color:var(--accent);color:var(--accent);font-weight:600}
+  .btn-pdf:hover{background:var(--accent);color:var(--panel)}
+  .empty{color:var(--muted);padding:40px 0;text-align:center;font-size:15px}
+  /* reading progress */
+  .prog{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:17px 20px;margin:22px 0}
+  .prog .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .prog .n{font-size:27px;font-weight:660;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-family:'Cormorant Garamond',Georgia,'Iowan Old Style',serif;font-weight:400;letter-spacing:-.02em}
+  .prog .of{font-size:14px;color:var(--muted);font-weight:400}
+  .prog .pct{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .meter{height:9px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin-top:11px}
+  .meter i{display:block;height:100%;background:var(--accent);border-radius:99px;width:0;transition:width .22s ease}
+  .catprog{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:9px 20px;margin-top:15px}
+  .cp{display:grid;grid-template-columns:1fr 62px 34px;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .cp .cpname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cp .cpbar{height:6px;border-radius:99px;background:var(--accent-soft);overflow:hidden}
+  .cp .cpbar i{display:block;height:100%;background:var(--accent);width:0}
+  .cp .cpn{text-align:right;font-variant-numeric:tabular-nums}
+  .prognote{font-size:12.5px;color:var(--muted);margin:13px 0 0}
+  /* card checkbox */
+  .card{display:grid;grid-template-columns:26px 1fr;gap:13px;align-items:start}
+  .card input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);cursor:pointer}
+  .card.read .body{opacity:.55}
+  .card.read h3 a{text-decoration:line-through;text-decoration-thickness:1px}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  footer p{margin:0 0 9px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Psychosocial support for AI safety &amp; biosecurity whistleblowers</h1>
+  <p class="sub">An annotated reading library. Every title links out; where a free PDF exists, there is a direct download link beside it.</p>
+  <div class="callout">
+    <span class="lead">Four things worth knowing before you read</span>
+    <ol>
+      <li><b>There is almost no literature specific to AI safety or biosecurity whistleblowers.</b> The usable base is the general whistleblower-trauma literature, human rights defender wellbeing practice, and the moral injury field.</li>
+      <li><b>Psychiatric framing gets used as a weapon.</b> Kenny, Fotaki &amp; Scriver document that organisations turn mental health language against whistleblowers, so referring someone to services can itself become litigation ammunition. The confidentiality wall between referral body, clinician and legal process has to be a designed artifact, not an assumption.</li>
+      <li><b>The CBRNE section is the borrowed evidence base.</b> Firefighters, paramedics, nuclear and chemical incident responders and exposed workers are the nearest large populations with decades of follow-up. The recurring finding there — that organisational betrayal predicts distress more strongly than exposure to the incident itself — is the bridge to whistleblower experience.</li>
+      <li><b>Two seams were added because the law has not caught up.</b> <b>Existential risk</b> borrows from climate psychology, the one field that built support infrastructure for distress about a civilisational threat before any legislation existed. The content-moderation and enforced-silence entries cover harm from the work itself, and from NDAs and non-disparagement clauses — which, in a legal vacuum, is what actually keeps people quiet.</li>
+    </ol>
+  </div>
+</header>
+
+<div class="prog">
+  <div class="head">
+    <div><span class="n" id="pnum">0</span> <span class="of">of 166 read</span></div>
+    <div class="pct" id="ppct">0%</div>
+  </div>
+  <div class="meter"><i id="pbar"></i></div>
+  <div class="catprog" id="catprog"></div>
+  <p class="prognote">Tick a resource as you finish it. Progress is tracked for this browsing session only — the Notion version of this library has a <b>Read</b> checkbox that saves permanently.</p>
+</div>
+
+<div class="controls">
+  <input id="q" type="search" placeholder="Search titles, authors, annotations…" autocomplete="off">
+  <div class="chips" id="chips"></div>
+  <div class="chips" id="readchips"></div>
+  <div class="count" id="count"></div>
+</div>
+
+<main id="list"></main>
+
+<footer>
+  <p><strong>Access labels.</strong> <em>Free PDF</em> and <em>Open access</em> mean the full text is downloadable at no cost. <em>Free web</em> is a public page. <em>Paywalled</em> means journal or publisher access is required — a university library or an author-repository copy is usually the way in. <em>Book</em> means purchase, though several have free sample chapters or Internet Archive lending. <em>Service</em> is an organisation or programme rather than a document.</p>
+  <p>Every URL here was fetched and confirmed to resolve during research. Statuses change — especially the legislative and organisational entries — so re-check anything you intend to cite.</p>
+</footer>
+</div>
+
+<script>
+const RESOURCES = [
+
+/* ============ START HERE ============ */
+{
+  cat: "Start here",
+  title: "Whistleblower Retaliation Checklist (WRC)",
+  meta: "Jacqueline Garrick & Martina Buck · 2020 · Crisis, Stress, and Human Resilience 2(3)",
+  note: "A 76-item screening instrument scoring retaliation across nine domains — gaslighting, mobbing, marginalization, shunning, devaluation, double-binding, counter-accusation, blackballing, violence — with severity bands. Findings from 72 whistleblowers: 50% suicidal ideation, 94.6% diminished quality of life. The most directly operational clinical tool in this collection; usable at intake and as a triage measure.",
+  access: "Free PDF",
+  url: "https://www.crisisjournal.org/article/17219-whistleblower-retaliation-checklist-a-new-instrument-for-identifying-retaliatory-tactics-and-their-psychosocial-impacts-after-an-employee-discloses-workplace-wrongdoing",
+  pdf: "https://www.crisisjournal.org/api/v1/articles/17219-whistleblower-retaliation-checklist-a-new-instrument-for-identifying-retaliatory-tactics-and-their-psychosocial-impacts-after-an-employee-discloses-w.pdf"
+},
+{
+  cat: "Start here",
+  title: "\"Whistleblowing\": a health issue",
+  meta: "K. Jean Lennane · 1993 · BMJ 307(6905): 667–670",
+  note: "The origin point of the clinical literature. 35 Australian whistleblowers, all with adverse effects: 29 with stress-related symptoms, 17 having contemplated suicide, 7 relationship breakdowns, 60 of 77 children adversely affected, 14 losing more than 75% of income. Still the most compact evidence linking retaliation to both suicide risk and family harm.",
+  access: "Free PDF",
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1678979",
+  pdf: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1678979/pdf/bmj00038-0039.pdf"
+},
+{
+  cat: "Start here",
+  title: "Mental Health Problems Among Whistleblowers: A Comparative Study",
+  meta: "van der Velden, Pecoraro, Houwerzijl & van der Meulen · 2019 · Psychological Reports 122(2)",
+  note: "Controlled comparison of Dutch whistleblowers against matched controls: 85% reported severe or very severe anxiety, depression, interpersonal sensitivity, agoraphobia or sleep problems; 48% at clinical threshold; symptom burden closer to cancer patients than to work-disabled controls. 82% saw a GP — evidence that primary care, not specialist services, is the actual first contact point. The strongest single citation for justifying clinical-grade provision.",
+  access: "Open access",
+  url: "https://journals.sagepub.com/doi/10.1177/0033294118757681",
+  pdf: ""
+},
+{
+  cat: "Start here",
+  title: "Whistleblower Trauma, Recovery and Renewal",
+  meta: "Government Accountability Project",
+  note: "Free and short. The best conceptual framing available: the six stages of whistleblowing (discovery → disclosure → retaliation → isolation → solidarity → vindication), the argument that recovery extends past vindication, and the distinction between moral injury and PTSD. Notes that social rejection registers in the same brain regions that process physical pain.",
+  access: "Free web",
+  url: "https://whistleblower.org/uncategorized/whistleblower-trauma-recovery-and-renewal/",
+  pdf: ""
+},
+{
+  cat: "Start here",
+  title: "Whistleblowing and Mental Health (guidance for intermediaries)",
+  meta: "Office of the Whistleblower Ombuds, U.S. House of Representatives",
+  note: "A short official guidance sheet written for the people receiving disclosures rather than for whistleblowers. Its core message: the intake body must not become the whistleblower's primary support system, and must instead route them to counsel, advocacy organizations, trusted peers, loved ones and mental health professionals. Directly relevant to scoping the boundaries of a referral capability.",
+  access: "Free PDF",
+  url: "https://whistleblower.house.gov/whistleblower-support-organizations",
+  pdf: "https://whistleblower.house.gov/sites/evo-subsites/whistleblower.house.gov/files/evo-media-document/Whistleblowing_and_Mental_Health.pdf"
+},
+{
+  cat: "Start here",
+  title: "Institutional Betrayal",
+  meta: "Carly Parnitzke Smith & Jennifer J. Freyd · 2014 · American Psychologist 69(6): 575–587",
+  note: "Defines institutional betrayal as harm caused to a person by an institution they depend on, through acts of omission (failing to prevent, obstructive reporting procedures, inadequate response) and commission (cover-ups, misinformation, punishing those who report). The Institutional Betrayal Questionnaire operationalises this in 7–10 items, and studies using it find higher dissociation, anxiety and trauma-related symptoms than the underlying interpersonal trauma alone predicts; military sexual assault survivors reported worse health outcomes than civilian survivors even controlling for assault frequency. This is the theoretical spine for the whole collection: it explains why harm inflicted by a trusted employer, or by an employer's silence, is a distinct injury from the original wrongdoing rather than a footnote to it.",
+  access: "Free PDF",
+  url: "https://dynamic.uoregon.edu/jjf/articles/sf2014.pdf",
+  pdf: "https://dynamic.uoregon.edu/jjf/articles/sf2014.pdf"
+},
+
+/* ============ CLINICAL EVIDENCE ============ */
+{
+  cat: "Clinical evidence",
+  title: "The Litigant-Patient: Mental Health Consequences of Civil Litigation",
+  meta: "Larry H. Strasburger · 1999 · Journal of the American Academy of Psychiatry and the Law 27(2): 203–211",
+  note: "The foundational clinical paper on litigation as an independent stressor: Strasburger describes how depositions, cross-examination, years of delay, and loss of control produce insomnia, anger, intrusive rumination, and PTSD-like symptoms in litigants regardless of the merits or outcome of their case — 'the legal process itself is often a trauma.' He gives concrete guidance for clinicians treating patients in active litigation, including how to understand legal procedure without sliding into the advocate role. Whistleblower retaliation cases routinely run three to seven years; this is the core citation for why legal representation without parallel psychological support leaves the client exposed to a second injury.",
+  access: "Free PDF",
+  url: "https://jaapl.org/content/27/2/203",
+  pdf: "https://jaapl.org/content/jaapl/27/2/203.full.pdf"
+},
+{
+  cat: "Clinical evidence",
+  title: "Sexual Harassment Litigation: a Road to Re-victimization or Recovery?",
+  meta: "Angela K. Lawson & Louise F. Fitzgerald · 2016 · Psychological Injury and Law 9: 216–229",
+  note: "One of the only large empirical tests of whether employment litigation itself damages plaintiffs: 1,218 women in a sexual-harassment class action were compared with 465 non-litigants over five years. Psychological harm — PTSD symptomatology in particular — tracked the frequency and severity of the original harassment and the women's cognitive appraisals, not litigation participation per se, though persistence in litigation did correlate with symptoms across time beyond the harassment's impact alone. This matters for whistleblower support because it disentangles 'the case is harming them' from 'what they are suing over harmed them': clinicians should treat the underlying workplace injury while actively managing process stress, rather than assuming the lawsuit is the pathology.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1007/s12207-016-9269-z",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Relationship Between Stressfulness of Claiming for Injury Compensation and Long-term Recovery: A Prospective Cohort Study",
+  meta: "Genevieve M. Grant, Meaghan O'Donnell, Matthew J. Spittal, Mark C. Creamer & David M. Studdert · 2014 · JAMA Psychiatry 71(4): 446–453",
+  note: "Prospective cohort of 332 hospitalized injury patients who claimed compensation in Australia: most rated the claims process itself as stressful, naming understanding what was required of them, delays, and repeated medical assessments as the main sources. Claimants with high claim-related stress had significantly worse disability, anxiety, and depression six years after the injury, independent of initial injury severity. This is the strongest quantitative evidence that adversarial process design is a health exposure in its own right — directly transferable to whistleblower retaliation claims grinding through tribunals and courts, and to the case for pairing legal casework with psychological care from the outset.",
+  access: "Paywalled",
+  url: "https://research.monash.edu/en/publications/relationship-between-stressfulness-of-claiming-for-injury-compens/",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Unemployment Impairs Mental Health: Meta-Analyses",
+  meta: "Karsten I. Paul & Klaus Moser · 2009 · Journal of Vocational Behavior 74(3): 264–282",
+  note: "The anchor study for the job-loss arm of the whistleblower harm pathway: across 324 studies, unemployed people showed substantially more distress than employed people (d = 0.51), and the prevalence of psychological problems roughly doubled — 34% among the unemployed versus 16% among the employed. Meta-analyses of longitudinal and natural-experiment studies showed the effect is causal, that distress deepens with unemployment duration, and that mental health recovers on reemployment; effects were worse for men, blue-collar workers, and people in countries with weak unemployment protection. For a whistleblower who has been dismissed, this quantifies the second, separate injury that follows the retaliation — and shows it is reversible if reemployment support works.",
+  access: "Paywalled",
+  url: "https://cris.fau.de/publications/117729304/",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Psychological and Physical Well-Being During Unemployment: A Meta-Analytic Study",
+  meta: "Frances M. McKee-Ryan, Zhaoli Song, Connie R. Wanberg & Angelo J. Kinicki · 2005 · Journal of Applied Psychology 90(1): 53–76",
+  note: "Meta-analysis of 104 studies (437 effect sizes) confirming that unemployed people have markedly lower mental and physical well-being than the employed, with unemployment duration moderating the damage. Its distinctive contribution is identifying what predicts who suffers most: work-role centrality, coping resources (personal, social, financial, and time structure), and cognitive appraisals mattered more than demographics or human capital — and reemployment was associated with recovered well-being. For program design this is a target list: financial counseling, social connection, daily structure, and reframing the meaning of the lost job are the modifiable levers a whistleblower support service can actually pull.",
+  access: "Paywalled",
+  url: "https://experts.umn.edu/en/publications/psychological-and-physical-well-being-during-unemployment-a-meta-/",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "No Security: A Meta-Analysis and Review of Job Insecurity and Its Consequences",
+  meta: "Magnus Sverke, Johnny Hellgren & Katharina Näswall · 2002 · Journal of Occupational Health Psychology 7(3): 242–264",
+  note: "The standard meta-analysis showing that merely fearing for one's job damages health before any dismissal occurs: job insecurity correlated with impaired mental health (r ≈ −.24), poorer physical health (r ≈ −.16), and sharply lower job satisfaction and organizational commitment, with stronger effects for manual workers and evidence that single-item measures understate the damage. Whistleblowers on the retaliation track typically live in exactly this state for months or years — sidelined, under investigation, expecting termination — so the mental-health clock starts long before the job loss itself. Support that waits for the dismissal letter starts too late.",
+  access: "Free web",
+  url: "https://www.researchgate.net/publication/11233704_No_Security_A_Meta-Analysis_and_Review_of_Job_Insecurity_and_Its_Consequences",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Links in the Chain of Adversity Following Job Loss: How Financial Strain and Loss of Personal Control Lead to Depression, Impaired Functioning, and Poor Health",
+  meta: "Richard H. Price, Jin Nam Choi & Amiram D. Vinokur · 2002 · Journal of Occupational Health Psychology 7(4): 302–312",
+  note: "Two-year longitudinal study of 756 recently unemployed job seekers that names the mechanism: job loss leads to financial strain, financial strain to depression, depression to eroded personal control, and eroded control to poor health and impaired functioning — a chain that stayed stable across the full two years. The authors note prior work (Kessler and colleagues) finding financial strain accounted for about 90% of the explainable variance in unemployment-related mental health problems. The practical implication for whistleblower programs is blunt: hardship funds, legal-cost relief, and financial counseling are mental-health interventions, not add-ons — cutting the strain breaks the chain.",
+  access: "Free PDF",
+  url: "https://sites.lsa.umich.edu/ricprice/wp-content/uploads/sites/381/2016/04/Price-Choi-Vinokur-2002-Links-Adversity-Job-Loss.pdf",
+  pdf: "https://sites.lsa.umich.edu/ricprice/wp-content/uploads/sites/381/2016/04/Price-Choi-Vinokur-2002-Links-Adversity-Job-Loss.pdf"
+},
+{
+  cat: "Clinical evidence",
+  title: "Job Displacement and Mortality: An Analysis Using Administrative Data",
+  meta: "Daniel Sullivan & Till von Wachter · 2009 · Quarterly Journal of Economics 124(3): 1265–1306",
+  note: "The starkest evidence that job loss scars bodies, not just careers: using Pennsylvania administrative earnings records from the 1970s–80s matched to Social Security death records, the authors found mortality rates 50–100% higher than expected in the year after displacement for high-seniority male workers, an elevation of roughly 10–15% in annual death hazards persisting twenty years later, and an implied loss of 1.0–1.5 years of life expectancy for a worker displaced at age 40 — driven substantially by the acute stress of the event and the permanent earnings drop. For whistleblowers, add blacklisting within their industry to ordinary displacement and the case for treating dismissal as a long-horizon health event, with sustained follow-up rather than crisis-only support, becomes hard to ignore.",
+  access: "Paywalled",
+  url: "https://academic.oup.com/qje/article-abstract/124/3/1265/1905153",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "The Psychosocial Impacts of Whistleblower Retaliation",
+  meta: "Jacqueline Garrick & Martina Buck · 2022 · Springer",
+  note: "Fourteen chapters, one per retaliation tactic (gaslighting, mobbing, shunning, double-binding, career blocking, doxxing), written explicitly for \"social workers, mental health providers, advocates, and other support services professionals.\" Framed around workplace traumatic stress, PTSD and moral injury. This is the reference text to put in a referral clinician's hands.",
+  access: "Paywalled",
+  url: "https://link.springer.com/book/10.1007/978-3-031-19055-1",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Mental Health as a Weapon: Whistleblower Retaliation and Normative Violence",
+  meta: "Kate Kenny, Marianna Fotaki & Stacey Scriver · 2019 · Journal of Business Ethics 160(3)",
+  note: "Documents how organizations position whistleblowers as mentally unstable to discredit their disclosures. The critical caveat for any support design: referring someone to mental health services can itself be weaponized in litigation, so the confidentiality wall between referral body, clinician and legal process has to be a designed artifact, not an assumption.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1007/s10551-018-3868-4",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Whistleblowing and Mental Health: A New Weapon for Retaliation?",
+  meta: "Fotaki, Kenny & Scriver · 2015 · in Developments in Whistleblowing Research 2015, pp. 106–121",
+  note: "The freely available precursor to the paper above, using banking and finance cases to show how psychiatric discourse constructs whistleblowers as abnormal. Interview study of 15 whistleblowers mapping five distinct stress phases: preparing to disclose, challenging the organization, experiencing retaliation, leaving employment, being publicly identified. That phase model is directly useful for designing stage-appropriate support.",
+  access: "Free PDF",
+  url: "https://www.whistleblowingimpact.org/topics/impacts-of-whistleblowing/publications/",
+  pdf: "https://www.whistleblowingimpact.org/wp-content/uploads/2017/06/prev1-Whistleblowing-And-Mental-Health.pdf"
+},
+{
+  cat: "Clinical evidence",
+  title: "The Costs and Labour of Whistleblowing: Bodily Vulnerability and Post-disclosure Survival",
+  meta: "Kate Kenny & Marianna Fotaki · 2023 · Journal of Business Ethics 182(2)",
+  note: "Quantifies post-disclosure financial strain — lost income plus mounting legal and healthcare costs, with survival dependent on institutional support or personal networks. The most useful paper for budgeting a support programme, because it demonstrates that psychological support is inseparable from financial and legal support.",
+  access: "Open access",
+  url: "https://link.springer.com/article/10.1007/s10551-021-05012-x",
+  pdf: "https://d-nb.info/1255560533/34"
+},
+{
+  cat: "Clinical evidence",
+  title: "Whistleblowing as a Protracted Process: A Study of UK Whistleblower Journeys",
+  meta: "Wim Vandekerckhove & Arron Phillips · 2019 · Journal of Business Ethics 159(1)",
+  note: "868 UK advice-line cases. Whistleblowers typically make two or three internal attempts before going external, and formal retaliation and dismissal increase with each successive attempt. Directly informs staging: intervention points exist well before the external disclosure that most programmes are built around.",
+  access: "Free PDF",
+  url: "https://gala.gre.ac.uk/17969",
+  pdf: "https://gala.gre.ac.uk/id/eprint/17969/13/17969%20VANDEKERCKHOVE_Whistleblowing_as_a_Protracted_Process_2017.pdf"
+},
+{
+  cat: "Clinical evidence",
+  title: "The emotional sequelae of whistleblowing: findings from a qualitative study",
+  meta: "Peters, Luck, Hutchinson, Wilkes, Andrew & Jackson · 2011 · Journal of Clinical Nursing 20(19–20)",
+  note: "Narrative study identifying three dominant symptom clusters — persistent sadness and depression, acute anxiety with panic attacks, and intrusive thoughts with nightmares and flashbacks — of notable intensity and duration. The clearest evidence that presentations are trauma-shaped, supporting trauma-informed rather than generic EAP-style provision.",
+  access: "Paywalled",
+  url: "https://onlinelibrary.wiley.com/doi/10.1111/j.1365-2702.2011.03718.x",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Whistle-Blower Disclosures and Management Retaliation",
+  meta: "Joyce Rothschild & Terance D. Miethe · 1999 · Work and Occupations 26(1)",
+  note: "Foundational finding that no disclosure method or personal characteristic insulates against retaliation, and that retaliation is most certain and severe when the wrongdoing exposed is systematic and central to how the organization makes money. Sobering for this context: AI safety and biosecurity disclosures are usually exactly that type, so plan for severe retaliation as the base case.",
+  access: "Paywalled",
+  url: "https://journals.sagepub.com/doi/10.1177/0730888499026001006",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "What Happens After Whistleblowing? A Systematic Literature Review of the Post-whistleblowing Phase",
+  meta: "Edirisinghe, Vleugels, Flatau-Harrison & Noblet · 2025 · Journal of Business Ethics",
+  note: "The current state-of-the-art synthesis of post-disclosure research. Use it as a literature map and citation-mining source; it identifies physical and mental health outcomes as an under-researched priority area.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1007/s10551-025-06214-3",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "\"In the Grip of King Kong\": Making Sense of Whistleblower Retaliation Through Metaphor",
+  meta: "McGlynn, Richardson & Tran · 2025 · Journal of Business Ethics 202",
+  note: "21 retaliated-against whistleblowers describe their experience through metaphors of violence and isolation — professional exile, relational solitude. Practically useful for clinicians because it supplies the actual language clients reach for when they cannot describe ostracism and intimidation in plain terms.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1007/s10551-025-05987-x",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Post-disclosure Survival Strategies — Whistleblowing Impact project",
+  meta: "Kate Kenny (Galway) & Marianna Fotaki (Warwick) · ESRC-funded, 2016–2019",
+  note: "The main European academic evidence base on what happens after disclosure — 92 survey respondents, 60+ interviews — covering financial, career and personal costs and the failure of both speak-up systems and law. The publications index links several free PDFs.",
+  access: "Free web",
+  url: "https://www.whistleblowingimpact.org/topics/post-disclosure-survival-strategies/",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Voices of Conscience: The Psychosocial Impact of Whistleblowing",
+  meta: "2025 · South Africa",
+  note: "A recent empirical report on psychosocial impact, useful as a template for what a structured needs assessment of a whistleblower population looks like.",
+  access: "Free PDF",
+  url: "https://wspr.org.za/",
+  pdf: "https://wspr.org.za/wp-content/uploads/2025/09/Voices-of-Conscience-FA-Digital.pdf"
+},
+{
+  cat: "Clinical evidence",
+  title: "Understanding and Preventing the Psychosocial Impacts of Whistleblowing (Parts 1 & 2)",
+  meta: "Taxpayers Against Fraud, drawing on Jacqueline Garrick's work",
+  note: "A short accessible two-part primer covering the impacts and four practical healing steps — own your narrative, develop strategy with time boundaries so the case does not consume your life, research what happened to others, and build a support network. Good material to hand directly to a client.",
+  access: "Free web",
+  url: "https://www.taf.org/psychological-impact-whistleblowing-part1/",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Severe Psychological Distress of Evacuees in Evacuation Zone Caused by the Fukushima Daiichi Nuclear Power Plant Accident: The Fukushima Health Management Survey",
+  meta: "Yumiko Kunii, Yuriko Suzuki, Tetsuya Shiga et al. · 2016 · PLOS ONE 11(7): e0158821",
+  note: "The largest post-nuclear-accident mental health dataset in existence: 59,807 evacuees aged 15+ from the Fukushima evacuation zone. 14.6% scored 13 or above on the K6, the threshold for severe psychological distress, against roughly 3% in the Japanese general population; risk was concentrated among those with prior mental illness (45.0%), bereavement (21.6%), unemployment (20.3%) and direct experience of the accident (18.3%). Distress tracked ambient radiation level (r = 0.768). A reference point for how displacement plus contested risk information produces sustained distress at population scale.",
+  access: "Open access",
+  url: "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0158821",
+  pdf: "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0158821&type=printable"
+},
+{
+  cat: "Clinical evidence",
+  title: "Trauma, Critical Incidents, Organizational and Operational Stressors: The Relationship Between Harms and Psychological Outcomes for Police",
+  meta: "Jacqueline M. Drew & Harley Williamson · 2025 · Police Quarterly",
+  note: "A survey of 1,763 sworn officers in a large Australian police agency that separates critical-incident trauma exposure from organisational stress (leadership, unfair process, workload) and operational stress. Organisational stress was roughly three times more strongly associated with psychological distress than critical-incident exposure, operational stress two and a half times; for burnout there was no direct trauma effect at all, with the trauma–burnout relationship fully explained by organisational and operational mediators. This is the cleanest quantitative statement of the organisational-betrayal finding: what an institution does to you afterwards damages you more than what you saw. For whistleblowers, whose 'incident' is often a document rather than a body, this reframes the injury as institutional rather than event-based.",
+  access: "Open access",
+  url: "https://journals.sagepub.com/doi/10.1177/10986111241275048",
+  pdf: "https://journals.sagepub.com/doi/pdf/10.1177/10986111241275048"
+},
+{
+  cat: "Clinical evidence",
+  title: "Rescuers at Risk: A Systematic Review and Meta-regression Analysis of the Worldwide Current Prevalence and Correlates of PTSD in Rescue Workers",
+  meta: "Berger, Coutinho, Figueira, Marques-Portella, Luz, Neylan, Marmar & Mendlowicz · 2012 · Social Psychiatry and Psychiatric Epidemiology 47: 1001–1011",
+  note: "The foundational meta-analysis of PTSD in rescue workers: 28 studies, 40 samples, 20,424 personnel, with a worldwide pooled current PTSD prevalence of 10% — roughly ten times the general-population point prevalence. Ambulance personnel carried higher rates than firefighters or police, and meta-regression identified occupational and regional moderators rather than pure exposure dose. Useful as the anchoring base-rate when arguing that a chronically threat-exposed occupational group needs standing psychological provision rather than ad hoc referral — the same argument being made for AI and biosecurity disclosers.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1007/s00127-011-0408-2",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Prevalence of PTSD and Common Mental Disorders amongst Ambulance Personnel: A Systematic Review and Meta-analysis",
+  meta: "Petrie, Milligan-Saville, Gayed, Deady, Phelps, Dell, Forbes, Bryant, Calvo, Glozier & Harvey · 2018 · Social Psychiatry and Psychiatric Epidemiology 53: 897–909",
+  note: "Twenty-seven studies covering 30,878 ambulance personnel, with 18 pooled: PTSD 11%, depression 15%, anxiety 15%, and general psychological distress 27%. The distress figure being more than double the PTSD figure is the operationally important result — most affected responders do not meet PTSD criteria, and a service designed only around PTSD treatment will miss the majority. Support schemes for whistleblowers should be sized to the distress rate, not the diagnosis rate.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1007/s00127-018-1539-5",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Answering the Call: National Survey — Beyond Blue's National Mental Health and Wellbeing Study of Police and Emergency Services (Final Report)",
+  meta: "Lawrence, Kyron, Rikkers, Bartlett, Hafekost & Goodsell · 2018 · Beyond Blue / University of Western Australia",
+  note: "The full technical report behind the headline figures: 21,014 police, fire, ambulance and state emergency service personnel — employees, volunteers and former employees — surveyed between October 2017 and March 2018, making it the largest dataset of its kind. It reports a workforce 'deeply impacted, both by the nature of the work that they do, and the pressures of the environments in which they work', and separates trauma exposure from workplace and management factors in its modelling. Worth having next to the summary because it contains the instruments, subgroup breakdowns and the former-employee comparison, which is the closest available proxy for people who left an organisation under duress.",
+  access: "Free PDF",
+  url: "https://apo.org.au/node/206886",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Barriers and Facilitators to Seeking Mental Health Care Among First Responders: \"Removing the Darkness\"",
+  meta: "Sara Jones, Katherine Agud & Jean McSweeney · 2020 · Journal of the American Psychiatric Nurses Association 26(1)",
+  note: "A qualitative study of firefighters and EMTs/paramedics across Arkansas identifying three domains — knowledge, barriers and facilitators — with five barrier subthemes: unwillingness to appear vulnerable, confidentiality concerns, prior negative experiences with therapists, access limitations, and family stress. Facilitators were recognising that one's isolation is not unique, visible organisational commitment, a good therapeutic relationship, crisis severity, and recommendation by a peer. Every one of those barriers recurs in whistleblower populations, and the confidentiality item is sharper there: for a discloser, a clinician who can be subpoenaed or who reports to the employer is not a neutral resource.",
+  access: "Paywalled",
+  url: "https://journals.sagepub.com/doi/abs/10.1177/1078390319871997",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Climate Change Anxiety Scale (CCAS) — full 22-item instrument",
+  meta: "Susan Clayton & Bryan T. Karazsia · 2020 · Journal of Environmental Psychology 69:101434 (instrument hosted by EMERGE, UC San Diego)",
+  note: "The most-used validated measure of climate anxiety: 22 items on a five-point Never-to-Almost Always frequency scale, across four subscales — cognitive-emotional impairment (8 items), functional impairment (5), personal experience of climate change (3), and behavioural engagement (6). The EMERGE record reproduces every item free of charge, which matters because the source article itself is paywalled. The cognitive-emotional and functional impairment subscales are the adaptable part: they ask about rumination, sleep, concentration and disrupted work and social life caused by thinking about a threat, wording that transfers to an AI or biosecurity insider almost unchanged, and gives a support programme a defensible pre/post outcome measure rather than an ad hoc questionnaire.",
+  access: "Free web",
+  url: "https://emerge.ucsd.edu/r_1otfxsqqgiayc80/",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "The Hogg Eco-Anxiety Scale (HEAS-13): Development and validation of a multidimensional scale",
+  meta: "Teaghan L. Hogg, Samantha K. Stanley, Léan V. O'Brien, Marc S. Wilson & Clare R. Watsford · 2021 · Global Environmental Change 71:102391",
+  note: "A 13-item measure built across four Australian and New Zealand samples (n=334, 365, 370, plus a 189-person 12-week follow-up), reduced from a 16-item pool, with four factors: affective symptoms, rumination, behavioural symptoms, and anxiety about one's own negative impact. All subscales reached alpha > .82, the four-factor model outperformed a single-factor solution (CFI .96, TLI .95, RMSEA .08), and 12-week test-retest ICCs ranged .55 to .74. The fourth subscale is the interesting one for this library — it measures distress about being personally implicated in the harm, which is close to what an insider who helped build a dangerous system reports, and closer to moral injury than to generalised anxiety.",
+  access: "Free PDF",
+  url: "https://researchprofiles.canberra.edu.au/en/publications/the-hogg-eco-anxiety-scale-development-and-validation-of-a-multid/",
+  pdf: "https://osf.io/rxudb/download"
+},
+{
+  cat: "Clinical evidence",
+  title: "Anxiety, Worry, and Grief in a Time of Environmental and Climate Crisis: A Narrative Review",
+  meta: "Maria Ojala, Ashlee Cunsolo, Charles A. Ogunbode & Jacqueline Middleton · 2021 · Annual Review of Environment and Resources 46: 35–58",
+  note: "The standard synthesis of the field, covering how climate-related worry, anxiety and grief relate to wellbeing across cultures and whether these emotions motivate or obstruct action. The authors conclude that negative emotions about environmental problems are normal and frequently constructive responses, and that coping needs to be culturally situated rather than imported wholesale from clinical anxiety treatment. Ojala's own line of work on meaning-focused coping — holding both the seriousness of the threat and a grounded sense of agency, rather than choosing between denial and despair — is the coping model most transferable to someone carrying knowledge of catastrophic risk they cannot personally avert.",
+  access: "Open access",
+  url: "https://www.annualreviews.org/doi/10.1146/annurev-environ-012220-022716",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "The psychology of climate anxiety",
+  meta: "Joseph Dodds · 2021 · BJPsych Bulletin 45(4): 222–226",
+  note: "A psychiatric journal making the case that climate anxiety is a rational response to a real threat, not a disorder, and that the clinically interesting phenomenon is the opposite one — the unconscious defences of denial, minimisation, intellectualisation and disavowal that let people who know the facts carry on as though they do not. Dodds separates adaptive from maladaptive anxiety and argues treatment should help people hold the feeling inside supportive social structures that make action possible, not extinguish it. Written for psychiatrists, which makes it the citation to hand a sceptical clinician or occupational health assessor who is inclined to read an insider's alarm as a symptom.",
+  access: "Open access",
+  url: "https://www.cambridge.org/core/journals/bjpsych-bulletin/article/psychology-of-climate-anxiety/26AC9DF2FCD1A0BCC42070CCDFD8CDB3",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "Content Moderator Mental Health, Secondary Trauma, and Well-being: A Cross-Sectional Study",
+  meta: "Ruth Spence, Antonia Bifulco, Paula Bradbury, Elena Martellozzo & Jeffrey DeMarco · 2024 · Cyberpsychology, Behavior, and Social Networking",
+  note: "Survey of 213 commercial content moderators (167 completing, 78.8%) using the CORE-10, the Short Warwick-Edinburgh Mental Wellbeing Scale and the Secondary and Vicarious Trauma Scale. 53.0% scored above the CORE-10 clinical cut-off and 47.6% scored 13 or higher, the band associated with clinical depression; only 7.7% reported high wellbeing while 27.4% scored in the low range, and secondary trauma correlated strongly with distress (r = .65). Daily exposure to harmful material produced significantly higher distress and secondary trauma scores than exposure less than monthly, but supportive colleagues and feedback confirming the work mattered attenuated the relationship — the closest thing to a prevalence baseline for anyone doing sustained red-teaming or harmful-output evaluation.",
+  access: "Free PDF",
+  url: "https://repository.mdx.ac.uk/download/a582daac2c4d0a1a87e0e74ecd8e7da2df46d68e691834dc0dfde59e5f715d10/283745/Rapid_Communication_Version.pdf",
+  pdf: "https://repository.mdx.ac.uk/download/a582daac2c4d0a1a87e0e74ecd8e7da2df46d68e691834dc0dfde59e5f715d10/283745/Rapid_Communication_Version.pdf"
+},
+{
+  cat: "Clinical evidence",
+  title: "More than 140 Kenyan Facebook content moderators diagnosed with severe PTSD",
+  meta: "CNN Business reporting on the Kanyanya assessments · 22 December 2024 · RNZ (syndicated)",
+  note: "Dr Ian Kanyanya, head of mental health services at Kenyatta National Hospital in Nairobi, assessed 144 of the 185 claimants in the Meta/Samasource Kenya class action; 81% were diagnosed with severe PTSD, in filings lodged 4 December 2024. Kanyanya documented daily exposure to gruesome murders, suicides and attempted suicides, sexual violence and child sexual abuse material, with sequelae including nightmares, flashbacks and in one case a phobia of dotted patterns acquired from decomposition imagery; the claimants worked between 2019 and 2023 and all 260 Nairobi moderators were made redundant. This is the largest published clinical assessment of a single occupationally exposed moderation cohort and the strongest available answer to an employer who says such work is tolerable.",
+  access: "Free web",
+  url: "https://www.rnz.co.nz/news/world/537426/facebook-inflicted-lifelong-trauma-on-kenyan-content-moderators-campaigners-say",
+  pdf: ""
+},
+{
+  cat: "Clinical evidence",
+  title: "The Experience of Secrecy",
+  meta: "Michael L. Slepian, Jinseok S. Chun & Malia F. Mason · 2017 · Journal of Personality and Social Psychology 113(1): 1–33",
+  note: "Ten studies analysing more than 13,000 secrets, producing a 38-category taxonomy and, critically, separating two things usually conflated: actively concealing a secret in conversation versus mind-wandering to it when alone. People reported thinking about a secret roughly 4.2–4.8 times a month against 1.8–2.4 concealment episodes, and it was the frequency of mind-wandering — not concealment — that predicted lower wellbeing. For a whistleblower or a would-be one under an NDA this reframes the harm entirely: the damage is not the effort of the cover story but the constant unbidden return to the thing that cannot be said, which no amount of discretion training will fix.",
+  access: "Free PDF",
+  url: "https://www.columbia.edu/~ms4992/Pubs/2017_Slepian-Chun-Mason_Secrecy_JPSP.pdf",
+  pdf: "https://www.columbia.edu/~ms4992/Pubs/2017_Slepian-Chun-Mason_Secrecy_JPSP.pdf"
+},
+{
+  cat: "Clinical evidence",
+  title: "Assessing the Impact of Non-Disclosure Agreements and Forced Arbitration Clauses on Survivors of Workplace Sexual Harassment and Discrimination",
+  meta: "Ariel Lam Chan, Bethany J. Nichols, Adrian Daub & Alison Dahl Crossley · 2024 · Clayman Institute for Gender Research, Stanford University, with Lift Our Voices",
+  note: "Qualitative interview study of 27 people who signed NDAs (23 in the core sample, 88.9% women), documenting where the agreements came from — 37.0% signed at onboarding, 48.2% as part of a settlement or severance package — against a backdrop in which over a third of the US workforce was under an NDA by 2018 and 55% or more were subject to mandatory arbitration. The reported harm is that deliberately overbroad drafting produces a silencing effect that leaks out of the employment dispute and into private life, and that paired non-compete terms foreclose the career the person was trained for. This is the best available empirical account of what signing does to a person, and the onboarding-NDA finding is directly relevant to AI staff who signed before they had anything to disclose.",
+  access: "Free PDF",
+  url: "https://gender.stanford.edu/media/6696/download?inline=",
+  pdf: "https://gender.stanford.edu/media/6696/download?inline="
+},
+{
+  cat: "Clinical evidence",
+  title: "The Psychology of Secret Settlements",
+  meta: "Gilat Juli Bachar · 2022 · UC Law Journal (Hastings Law Journal) 73(1): 1–73",
+  note: "A survey experiment on a large representative sample testing what actually drives public tolerance of confidentiality clauses in harassment settlements. Contrary to standing psychological theory, respondents preferred public disclosure of precisely the most uncomfortable information, and support for NDAs fell independently with the severity of the wrongdoer's conduct and with the victim's financial precarity — two effects that held across political lines, suggesting bipartisan room for sunshine legislation. Useful for countering the argument a whistleblower is routinely given, that confidentiality protects them: the people it is supposedly protecting them from do not want it either.",
+  access: "Open access",
+  url: "https://repository.uclawsf.edu/hastings_law_journal/vol73/iss1/2/",
+  pdf: ""
+},
+
+/* ============ MORAL INJURY ============ */
+{
+  cat: "Moral injury",
+  title: "Moral injury and moral repair in war veterans: A preliminary model and intervention strategy",
+  meta: "Litz, Stein, Delaney, Lebowitz, Nash, Silva & Maguen · 2009 · Clinical Psychology Review 29(8)",
+  note: "The founding paper. Defines potentially morally injurious events as \"perpetrating, failing to prevent, bearing witness to, or learning about acts that transgress deeply held moral beliefs\" — note that bearing witness to and failing to prevent map exactly onto the insider who saw a risk and could not stop it. Sets out an eight-component care model.",
+  access: "Free PDF",
+  url: "https://www.sciencedirect.com/science/article/abs/pii/S0272735809001081",
+  pdf: "https://www.penncerl.org/wp-content/uploads/2022/01/4603-moral-injury-and-moral-repair-in-war-vets-litz-et.pdf"
+},
+{
+  cat: "Moral injury",
+  title: "Moral Injury",
+  meta: "Jonathan Shay · 2014 · Psychoanalytic Psychology 31(2)",
+  note: "Shay's definition — a betrayal of what's right, by a person in legitimate authority, in a high stakes situation — is the more transferable of the two models for whistleblowers, whose injury is characteristically inflicted by leadership betrayal rather than by their own actions. Argues this form leaves lasting physiological imprints and elevates despair and suicidality.",
+  access: "Free PDF",
+  url: "https://psycnet.apa.org/record/2014-16989-001",
+  pdf: "https://www.themoralinjuryinstitute.com/wp-content/uploads/2019/12/Moral-Injury-J-Shay.pdf"
+},
+{
+  cat: "Moral injury",
+  title: "Introduction to the Special Issue on Moral Injury: Conceptual Challenges, Methodological Issues, and Clinical Applications",
+  meta: "Brett T. Litz & Patricia K. Kerig · 2019 · Journal of Traumatic Stress 32(3)",
+  note: "The necessary corrective. Distinguishes potentially morally injurious events from moral injury as an outcome, notes there is no agreed syndrome definition, and warns that \"acceptance of the idea of MI has outpaced scientific knowledge.\" Read before adopting moral injury as an organising frame, so you use it descriptively rather than diagnostically.",
+  access: "Free PDF",
+  url: "https://onlinelibrary.wiley.com/doi/10.1002/jts.22405",
+  pdf: "https://sites.bu.edu/litzlab/files/2023/05/Journal-of-Traumatic-Stress-2019-Litz-Introduction-to-the-Special-Issue-on-Moral-Injury-Conceptual-Challenges-.pdf"
+},
+{
+  cat: "Moral injury",
+  title: "Moral injury is independently associated with suicidal ideation and suicide attempt in high-stress, service-oriented occupations",
+  meta: "Griffin, Maguen, McCue, Pietrzak, McLean, Hamblen, Jendro & Norman · 2025 · npj Mental Health Research 4:32",
+  note: "1,232 veterans, healthcare workers and first responders. Probable moral injury carried 3.38× odds of recent suicidal ideation and 6.20× odds of a suicide attempt, independent of depression and PTSD. The strongest current argument for building moral-injury screening into suicide-risk protocols rather than relying on depression and PTSD screens alone.",
+  access: "Open access",
+  url: "https://www.nature.com/articles/s44184-025-00151-9",
+  pdf: ""
+},
+{
+  cat: "Moral injury",
+  title: "Occupational moral injury and mental health: systematic review and meta-analysis",
+  meta: "Williamson, Stevelink & Greenberg · 2018 · British Journal of Psychiatry 212(6)",
+  note: "13 studies, 6,373 participants: morally injurious events associated with PTSD (r = .30), depression (r = .23) and suicidality (r = .14). The key framing paper for occupational, non-combat moral injury, and it explicitly flags the scarcity of civilian data — which is where whistleblower-focused work could contribute.",
+  access: "Paywalled",
+  url: "https://www.cambridge.org/core/journals/the-british-journal-of-psychiatry/article/occupational-moral-injury-and-mental-health-systematic-review-and-metaanalysis/5DC1F4B8FFF97DA27940940FE87CB527",
+  pdf: ""
+},
+{
+  cat: "Moral injury",
+  title: "Moral Injury and Mental Health Among US Military Service Members and Veterans (VA Evidence Synthesis Program)",
+  meta: "Beech, Mackey, Parr et al. · November 2024 · U.S. Department of Veterans Affairs",
+  note: "The most current systematic evidence map on moral injury measures and interventions, with a comparative table of interventions evaluated to date. Its blunt bottom line — very few moral-injury-specific interventions have been tested in RCTs — is what to tell stakeholders before promising an evidence-based treatment pathway.",
+  access: "Free web",
+  url: "https://www.ncbi.nlm.nih.gov/books/NBK610662/",
+  pdf: ""
+},
+{
+  cat: "Moral injury",
+  title: "Psychometric Evaluation of the Moral Injury Events Scale (MIES)",
+  meta: "Nash, Marino Carper, Mills, Au, Goldsmith & Litz · 2013 · Military Medicine 178(6)",
+  note: "The most widely used exposure measure: 9 items across two factors, \"perceived transgressions by self or others\" and \"perceived betrayals by others\" (α = .90). Full item set in the appendix. The betrayal subscale is the one that will carry most signal in a whistleblower population; items need light rewording out of military language.",
+  access: "Free PDF",
+  url: "https://academic.oup.com/milmed/article/178/6/646/4girl",
+  pdf: "https://www.penncerl.org/wp-content/uploads/2022/01/4755-nash-moral-injury-events-scalepdf.pdf"
+},
+{
+  cat: "Moral injury",
+  title: "Measuring Symptoms of Moral Injury (contains the full MISS-M instrument)",
+  meta: "Harold G. Koenig · 2018 · Religions 9(3): 86",
+  note: "Use this rather than the paywalled 2017 original: Appendix A reproduces all 45 MISS-M items plus scoring instructions. Ten subscales — guilt, shame, betrayal, moral concerns, loss of meaning, difficulty forgiving, loss of trust, self-condemnation, spiritual struggle, loss of hope (α = .92). The betrayal, loss-of-trust and loss-of-meaning subscales are the obvious ones to keep for a secular whistleblower adaptation.",
+  access: "Open access",
+  url: "https://www.mdpi.com/2077-1444/9/3/86",
+  pdf: ""
+},
+{
+  cat: "Moral injury",
+  title: "Adaptive Disclosure: A New Treatment for Military Trauma, Loss, and Moral Injury",
+  meta: "Litz, Lebowitz, Gray & Nash · 2016 · Guilford Press",
+  note: "The manualised operationalisation of Litz et al. (2009) — a brief exposure-plus-imaginal-dialogue protocol treating moral injury and traumatic loss as requiring different mechanisms from fear-based PTSD. The most concrete treatment model to hand a clinician who will be seeing betrayal- and guilt-driven presentations. Chapter 1 is free.",
+  access: "Book",
+  url: "https://www.guilford.com/books/Adaptive-Disclosure/Litz-Lebowitz-Gray-Nash/9781462533831",
+  pdf: "https://www.guilford.com/excerpts/litz2.pdf"
+},
+{
+  cat: "Moral injury",
+  title: "Case Conceptualizing in Acceptance and Commitment Therapy for Moral Injury (ACT-MI)",
+  meta: "Borges, Barnes, Farnsworth, Drescher & Walser · 2022 · Frontiers in Psychiatry 13:910414",
+  note: "Defines moral injury by a person's response to moral pain rather than as a symptom set to be reduced, with worked functional analyses across the six ACT processes. The best fit for whistleblowers whose moral pain is legitimate and ongoing — the goal is values-consistent living alongside unresolved injustice, not symptom elimination.",
+  access: "Open access",
+  url: "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2022.910414/full",
+  pdf: "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2022.910414/pdf"
+},
+{
+  cat: "Moral injury",
+  title: "Spiritually integrated care for PTSD: RCT of \"Building Spiritual Strength\"",
+  meta: "Harris, Usset, Voecks, Thuras, Currier & Erbes · 2018 · Psychiatry Research 267",
+  note: "RCT of an 8-week manualised group (n = 138). Honest result: no advantage over present-centred therapy on PTSD symptoms, but significantly better at reducing spiritual distress, sustained at two-month follow-up. Read as evidence that meaning and moral-repair work addresses a distinct outcome domain — an adjunct, not a PTSD treatment substitute.",
+  access: "Free PDF",
+  url: "https://chaplaincyinnovation.org/",
+  pdf: "https://chaplaincyinnovation.org/wp-content/uploads/2020/09/BSS-in-Psychiatry-Research.pdf"
+},
+{
+  cat: "Moral injury",
+  title: "The Moral Injury Workbook (ACT skills)",
+  meta: "Evans, Walser, Drescher & Farnsworth · 2020 · New Harbinger",
+  note: "Self-directed ACT programme addressing guilt, shame, contempt and anger, written for civilians as well as veterans. Useful as structured between-session material, or for people who are geographically isolated, under legal constraint, or unwilling to enter formal therapy — all realistic constraints in this population.",
+  access: "Book",
+  url: "https://contextualscience.org/publications/evans_walser_drescher_farnsworth_2020",
+  pdf: ""
+},
+{
+  cat: "Moral injury",
+  title: "Addressing Moral Injury in Clinical Practice",
+  meta: "American Psychological Association",
+  note: "Clinician-facing volume on identifying and treating moral injury. The free sample chapter is a reasonable entry point if you want the clinical frame before committing to the book.",
+  access: "Book",
+  url: "https://www.apa.org/pubs/books/addressing-moral-injury-clinical-practice",
+  pdf: "https://www.apa.org/pubs/books/addressing-moral-injury-clinical-practice-sample-chapter.pdf"
+},
+{
+  cat: "Moral injury",
+  title: "Investigating Moral Distress in Clinical Research Professionals",
+  meta: "Bosack, Bourne, Epstein, Marshall & Chen · 2025 · Ethics & Human Research 47(1)",
+  note: "Qualitative interview study identifying four sources of moral distress in research staff: commodification of research, participant-welfare concern, compromised scientific integrity, and hierarchies that suppress voicing ethical concerns. The closest thing to a peer-reviewed treatment of moral distress in research rather than clinical personnel.",
+  access: "Free PDF",
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696204/",
+  pdf: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696204/pdf/EAHR-47-34.pdf"
+},
+{
+  cat: "Moral injury",
+  title: "Moral Stress and Moral Distress: Confronting Challenges in Healthcare Systems Under Pressure",
+  meta: "Buchbinder, Browne, Berlinger, Jenkins & Buchbinder · 2024 · American Journal of Bioethics",
+  note: "Draws a working distinction between moral stress (chronic, systemic, routine), moral distress (episodic powerlessness in a specific situation) and moral injury. Useful conceptual scaffolding for naming precisely what pre-disclosure insiders are experiencing, which is often not yet trauma.",
+  access: "Free PDF",
+  url: "https://stacks.cdc.gov/view/cdc/140154",
+  pdf: "https://stacks.cdc.gov/view/cdc/140154/cdc_140154_DS1.pdf"
+},
+{
+  cat: "Moral injury",
+  title: "Compromised Conscience: A Scoping Review of Moral Injury Among Firefighters, Paramedics, and Police Officers",
+  meta: "Lentz, Smith-MacDonald, Malloy, Carleton & Brémault-Phillips · 2021 · Frontiers in Psychology 12: 639781",
+  note: "Thirty-two empirical studies of public safety personnel (24 police, 7 paramedic, 1 firefighter, 2 mixed; 19 qualitative), synthesised around four recurring themes — values orientation, ethical decision-making, organisational betrayal, and spirituality as coping. The review's headline is a gap: at the time, no study directly measured moral injury in public safety personnel despite consistent evidence of moral distress arising from misalignment between personal values, organisational values and role demands. Organisational betrayal appearing as a core theme in an occupational moral-injury literature is the direct analogue of the whistleblower's injury, and the measurement gap explains why validated instruments still come from the military literature.",
+  access: "Open access",
+  url: "https://www.frontiersin.org/articles/10.3389/fpsyg.2021.639781/full",
+  pdf: "https://www.frontiersin.org/articles/10.3389/fpsyg.2021.639781/pdf"
+},
+{
+  cat: "Moral injury",
+  title: "The Problem of Many Hands: Climate Change as an Example",
+  meta: "Ibo van de Poel, Jessica Nihlén Fahlquist, Neelke Doorn, Sjoerd Zwart & Lambèr Royakkers · 2012 · Science and Engineering Ethics 18(1): 49–67",
+  note: "Defines the problem of many hands as a morally problematic gap in the distribution of responsibility within a collective, and dismantles the assumption that collective responsibility implies individual innocence. The authors separate backward-looking responsibility-as-blameworthiness from forward-looking obligation and show that an individual can lack the first while retaining the second — an obligation to work toward effective collective arrangements — with the seriousness of any gap depending on whether responsibility is being asked to serve retribution, efficacy or justice. This is the analytic tool for the specific distress of a safety researcher who knows their own contribution was small, cannot locate anyone culpable, and still cannot get free of the sense that they are implicated.",
+  access: "Open access",
+  url: "https://link.springer.com/article/10.1007/s11948-011-9276-0",
+  pdf: "https://link.springer.com/article/10.1007/s11948-011-9276-0"
+},
+{
+  cat: "Moral injury",
+  title: "On Complicity and Compromise",
+  meta: "Chiara Lepora & Robert E. Goodin · 2013 · Oxford University Press, 192 pp.",
+  note: "A systematic taxonomy separating complicity proper from the neighbouring wrongs it is usually lumped with — collaboration, conspiracy, collusion, condoning, consorting, mere contiguity — and then grading blameworthiness along the dimensions of causal contribution, knowledge of the principal's plan, shared purpose, and how far the actor's participation was voluntary. Lepora writes from humanitarian medical practice, so the worked cases are practitioners who must decide whether to keep operating inside an institution doing wrong, and whether staying makes them party to it. It gives a person deciding whether to remain at an employer they believe is doing harm a defensible vocabulary for their own position, which is often the precondition for either staying sanely or leaving without self-condemnation.",
+  access: "Book",
+  url: "https://global.oup.com/academic/product/on-complicity-and-compromise-9780199677900?cc=us&lang=en",
+  pdf: ""
+},
+
+/* ============ PROGRAM DESIGN ============ */
+{
+  cat: "Program design",
+  title: "Psychological Support Service — Transparency International Ireland",
+  meta: "Transparency International Ireland · launched 2023, ongoing",
+  note: "The closest existing analogue to a purpose-built service, and small enough to replicate. Self-referral from a helpline into five free therapy sessions with a vetted panel, the same five sessions extended to family members, a peer support group in development, and continuation past five sessions arranged privately between client and therapist. The coordinator never learns what was discussed.",
+  access: "Service",
+  url: "https://transparency.ie/helpline/psychological-support-service",
+  pdf: ""
+},
+{
+  cat: "Program design",
+  title: "Psychological Support Service launched for Whistleblowers in Ireland (program-design record)",
+  meta: "Transparency International Ireland · 3 May 2023",
+  note: "The design and funding record for the service above: funded by Ireland's Department of Public Expenditure and Reform, designed with psychotherapist Dr David Morgan who also clinically supervises the panel, self-referral in strict confidence, group therapy after the individual sessions. The single most useful document for writing a funding case or governance model.",
+  access: "Free web",
+  url: "https://transparency.ie/news_events/psychological-support-service-launched-whistleblowers-ireland",
+  pdf: ""
+},
+{
+  cat: "Program design",
+  title: "Clinician panel recruitment specification",
+  meta: "Transparency International Ireland · 2025",
+  note: "The actual clinician-side spec for a whistleblower therapy panel: accreditation requirements, minimum two years post-qualification experience, mandatory completion of specialist training in supporting whistleblowers, mandatory clinical supervision, one-year renewable sessional contract at €80/hour, demand-based with no guaranteed hours. Directly reusable as a template for panel terms.",
+  access: "Free web",
+  url: "https://www.transparency.ie/news_events/qualified-psychotherapists-counsellors-and-clinical-psychologists",
+  pdf: ""
+},
+{
+  cat: "Program design",
+  title: "Panel Members — how a live panel is presented to clients",
+  meta: "Transparency International Ireland",
+  note: "Shows the client-facing presentation: named clinicians with bios and modality, client picks their own therapist. Also a useful realism check — the public panel is small, which indicates the scale such a service actually runs at.",
+  access: "Free web",
+  url: "https://transparency.ie/helpline/psychological-support-service/panel-members",
+  pdf: ""
+},
+{
+  cat: "Program design",
+  title: "What We Offer — The Whistleblower House",
+  meta: "The Whistleblower House · South Africa",
+  note: "A four-pillar model: legal consultation, psychological support via partnered psychological experts providing tailored treatment at every stage including trauma and PTSD therapy, a modest time-limited living stipend, and safe-housing and security funding. The clearest example of psychosocial care bundled with material survival support rather than offered in isolation.",
+  access: "Free web",
+  url: "https://whistleblowerhouse.org/what-we-offer/",
+  pdf: ""
+},
+{
+  cat: "Program design",
+  title: "Whistleblower Protection Program — The Signals Network",
+  meta: "The Signals Network · US/France",
+  note: "An integrated model combining in-house attorneys, digital and physical security, media handling, career transition, and individualized mental health support and counseling, with fund grants covering legal, medical and other expenses. Note the explicit caveat that support is case-by-case and cannot be relied on in advance — useful expectation-setting language to borrow.",
+  access: "Free web",
+  url: "https://thesignalsnetwork.org/whistleblower-protection-program/",
+  pdf: ""
+},
+{
+  cat: "Program design",
+  title: "The Whistleblowing Non-Retaliation Toolkit",
+  meta: "Dr Liezl Groenewald · The Ethics Institute, Pretoria · 2022",
+  note: "Three-part practitioner toolkit — employer guidance, employee self-protection, implementation resources — that explicitly names the emotional burden of whistleblowing and recommends bundling psychological counselling with legal and financial support. Includes a non-retaliation strategy checklist and a template victimization-reporting letter.",
+  access: "Free PDF",
+  url: "https://whistleblowingnetwork.org/Learn/Resources/Resource-Items/The-Whistleblowing-Non-retaliation-Toolkit-2022",
+  pdf: "https://www.tei.org.za/wp-content/uploads/2022/04/Final_-The-Whistleblowing-Non-Retaliation-Toolkit_ISBN-978-0-620-99796-6_eBook.pdf"
+},
+{
+  cat: "Program design",
+  title: "Whistleblower Support Organizations and Legal Resources (vetted directory)",
+  meta: "Office of the Whistleblower Ombuds, U.S. House of Representatives",
+  note: "A nonpartisan referral directory of 13 organizations, flagging which offer psychosocial help (Psst), peer support (Whistleblowers of America), and AI-sector-specific support (the AI Whistleblower Initiative). The most defensible starting point for building a referral map, since inclusion is curated by a congressional office.",
+  access: "Free web",
+  url: "https://whistleblower.house.gov/whistleblower-support-organizations",
+  pdf: ""
+},
+{
+  cat: "Program design",
+  title: "Awareness, Support, and Allyship: Spotlighting Whistleblowers' Mental Health",
+  meta: "Olivia Hynes · Government Accountability Project · 2 June 2025",
+  note: "Documents that GAP — the largest US whistleblower legal organization — is developing trauma-informed resources and training for its staff and pro bono attorneys, with commentary on scapegoating, ostracization and re-traumatization through repeated retelling in litigation. Worth treating as a contact lead: GAP is the obvious partner for co-developing clinician and lawyer training.",
+  access: "Free web",
+  url: "https://whistleblower.org/blog/awareness-support-and-allyship-spotlighting-whistleblowers-mental-health-and-ways-to-protect-this-overlooked-group/",
+  pdf: ""
+},
+{
+  cat: "Program design",
+  title: "Safety Conscious Work Environment Policy Guidance (and the Allegation Program)",
+  meta: "U.S. Nuclear Regulatory Commission · policy statement 1996, guidance updated 2025 · NRC",
+  note: "The NRC's assembled machinery for nuclear employees who raise safety concerns: the 1996 policy statement on freedom to raise safety concerns without fear of retaliation, Regulatory Issue Summary 2005-18 on safety conscious work environments, and the Allegation Manual guidance on chilling effect letters issued when a licensee's conduct deters others from reporting. It is the most developed regulator-run concerns-and-retaliation regime in any high-hazard technical sector. Worth reading as a template, and as a cautionary case, when designing reporting infrastructure for AI or biosecurity: the concepts of a chilled environment and a chilling effect letter transfer directly.",
+  access: "Free web",
+  url: "https://www.nrc.gov/about-nrc/regulatory/allegations/scwe-mainpage",
+  pdf: ""
+},
+{
+  cat: "Program design",
+  title: "Psychological Debriefing for Preventing Post Traumatic Stress Disorder (PTSD) — Cochrane Review",
+  meta: "Suzanna C. Rose, Jonathan Bisson, Rachel Churchill & Simon Wessely · 2002 · Cochrane Database of Systematic Reviews CD000560",
+  note: "Fifteen randomised trials identified, nine meta-analysed: single-session psychological debriefing was equivalent to or worse than control or educational interventions for PTSD, depression, anxiety and general distress, and one trial found debriefed participants at significantly elevated risk of PTSD at one-year follow-up (OR 2.51, 95% CI 1.24–5.09). The authors recommended that compulsory debriefing cease and be replaced by a screen-and-treat model. This is the single most important negative finding in the responder literature and it transfers directly: a well-meant mandatory 'come and tell us what happened' session for a whistleblower can entrench the injury, especially where the listener is the employer.",
+  access: "Free web",
+  url: "https://www.cochrane.org/evidence/CD000560_psychological-debriefing-preventing-post-traumatic-stress-disorder-ptsd",
+  pdf: ""
+},
+{
+  cat: "Program design",
+  title: "Group Interventions for Climate Change Distress",
+  meta: "Beth Mark & Janet Lewis · 10 December 2020 · Psychiatric Times",
+  note: "A comparative map of six group models — Climate Cafés, the Good Grief Network 10-step programme, The Work That Reconnects, Deep Adaptation forums, Transformational Resilience, and Climate Psychology Alliance therapist-led groups — set out by format, facilitation requirements and theory of change. Its value is its honesty about the evidence base: at the time of writing there was \"no published information or research\" on participant experience for Climate Cafés, Good Grief Network, The Work That Reconnects or Deep Adaptation, and the only figure available for Transformational Resilience was that a majority of 2014 workshop participants rated it valuable. Anyone designing a group offer for AI or biosecurity insiders should read this before adopting a named curriculum, and should plan to generate the evaluation data the climate field never collected.",
+  access: "Free web",
+  url: "https://www.psychiatrictimes.com/view/group-interventions-climate-change-distress",
+  pdf: ""
+},
+{
+  cat: "Program design",
+  title: "A Scoping Review of Interventions for the Treatment of Eco-Anxiety",
+  meta: "Pauline Baudon & Liza Jachens · 2021 · International Journal of Environmental Research and Public Health 18(18): 9636",
+  note: "Thirty-four records (13 describing a specific psychological approach) published 2005–2019, sorted into five intervention families: fostering inner resilience through reframing, meaning-focused work, grief work and creative expression (31 papers); group connection and community ritual (21); encouraging individual and collective action (15); practitioner inner work, including grief training for the therapists themselves (13); and nature connection (9). Only two studies actually evaluated an intervention — a dreamwork group and Carbon Conversations, where 50% of participants agreed the group helped them face their climate worries. The authors recommend holistic, grief-informed group work with emotional processing preceding action. The finding that practitioners need their own preparation transfers directly: clinicians who have not thought about AI or pandemic risk will struggle to sit with a client who has.",
+  access: "Open access",
+  url: "https://www.mdpi.com/1660-4601/18/18/9636",
+  pdf: "https://www.mdpi.com/1660-4601/18/18/9636/pdf"
+},
+{
+  cat: "Program design",
+  title: "The Psychological Well-Being of Content Moderators: The Emotional Labor of Commercial Moderation and Avenues for Improving Support",
+  meta: "Miriah Steiger, Timir J. Bharucha, Sukrit Venkatagiri, Martin J. Riedl & Matthew Lease · 2021 · Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems",
+  note: "Reviews what is known about the roughly 100,000 paid moderators worldwide and, more usefully, catalogues every intervention that has been tried: technological (image blurring, greyscale, audio muting, deployed at Microsoft and Facebook from 2019), programmatic (resilience training, CBT-informed stress management, workplace counselling), and structural. The authors' central criticism is that firms offer wellness perks — the paper names \"Zumba and yoga\" — while leaving the actual stressors of rigid throughput quotas and inability to break away from the queue untouched, and that PTSD prevalence in this workforce has never been properly measured. Read this as the design brief for what an AI lab's safety-evaluation team should be offered, and as a warning about which offerings are cosmetic.",
+  access: "Free PDF",
+  url: "https://dl.acm.org/doi/10.1145/3411764.3445092",
+  pdf: "https://crowd.cs.vt.edu/wp-content/uploads/2021/02/CHI21_final__The_Psychological_Well_Being_of_Content_Moderators-2.pdf"
+},
+{
+  cat: "Program design",
+  title: "Testing Stylistic Interventions to Reduce Emotional Impact of Content Moderation Workers",
+  meta: "Sowmya Karunakaran & Rashmi Ramakrishan · 2019 · Proceedings of the AAAI Conference on Human Computation and Crowdsourcing (HCOMP) 7",
+  note: "A live pre-test/post-test experiment inside Google on working moderators, measuring review quality, average handling time and affect on the PANAS scale while varying how disturbing material was displayed. Greyscale emerged as a cheap, deployable modification that significantly reduced the emotional impact of reviews without degrading accuracy or speed; full blur, by contrast, was found to be challenging for reviewers and is not a free win. This is the rare piece of experimental evidence that exposure mitigation can be engineered rather than counselled, and it transfers directly to the tooling used for model red-teaming and harmful-output review.",
+  access: "Open access",
+  url: "https://ojs.aaai.org/index.php/HCOMP/article/view/5270",
+  pdf: "https://ojs.aaai.org/index.php/HCOMP/article/view/5270/5122"
+},
+
+/* ============ PEER SUPPORT ============ */
+{
+  cat: "Peer support",
+  title: "Peer Support for Whistleblowers",
+  meta: "Jacqueline Garrick · 2017 · Federal Practitioner, pp. 38–41",
+  note: "The founding design argument for whistleblower peer support. Borrows from veteran, law-enforcement and oncology peer models; specifies that peer supporters should be supervised by mental health clinic staff and should themselves be recovered whistleblowers; and draws an explicit boundary — peers substitute for neither attorney nor therapist. Four pages, and the best short read for scoping the peer role.",
+  access: "Free PDF",
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6370439/",
+  pdf: "https://cdn.mdedge.com/files/s3fs-public/Document/July-2017/0717fed_garrick.pdf"
+},
+{
+  cat: "Peer support",
+  title: "Peer Support — Whistleblowers of America",
+  meta: "Whistleblowers of America (WoA)",
+  note: "The main US whistleblower peer-support operation: mentor/mentee matching framed as an evidence-based response to retaliation trauma, plus two standing group formats (the Roundtable Series and the Fellowship Circle) with intake via contact form. Note the site does not publish confidentiality protocols — worth asking for directly.",
+  access: "Service",
+  url: "https://www.whistleblowersofamerica.org/learn-more/peer-support",
+  pdf: ""
+},
+{
+  cat: "Peer support",
+  title: "Whistleblowers of America Peer Support Mentor Training Manual",
+  meta: "Jacqueline Garrick · Whistleblowers of America",
+  note: "The only published curriculum for training whistleblower peer mentors — managing retaliation risk, building peer networks, workplace dynamics post-disclosure. The document to buy if you want an off-the-shelf peer-mentor training spine rather than writing one. A library copy is held at the University of North Texas.",
+  access: "Book",
+  url: "https://class.unt.edu/communication/publications/whistleblowers-america-peer-support-mentor-training-manual.html",
+  pdf: ""
+},
+{
+  cat: "Peer support",
+  title: "Get Support — Psst.org (Psst Psychosocial)",
+  meta: "Psst.org · US · ongoing, pro bono",
+  note: "A working referral model aimed at exactly this population. Psst Psychosocial refers clients to mental health professionals who specialize in whistleblower issues, and separately connects them to others who have spoken out, all wrapped inside a legally privileged intake so identity and content are not disclosed without consent. Listed as a psychosocial provider on the House Whistleblower Ombuds directory.",
+  access: "Service",
+  url: "https://psst.org/support",
+  pdf: ""
+},
+{
+  cat: "Peer support",
+  title: "Who We Are — Compassion in Care",
+  meta: "Compassion in Care (UK charity 1102282), founded by Eileen Chubb",
+  note: "A small UK survivor-led whistleblower charity running a confidential helpline plus \"The Whistler,\" a supporter network of whistleblowers from various sectors who assist current beneficiaries. A genuinely peer-delivered model, though volunteer-scale and care-sector focused rather than clinical.",
+  access: "Service",
+  url: "https://compassionincare.com/who-we-are/",
+  pdf: ""
+},
+{
+  cat: "Peer support",
+  title: "A Cluster Randomized Controlled Trial to Determine the Efficacy of Trauma Risk Management (TRiM) in a Military Population",
+  meta: "Greenberg, Langston, Everitt, Iversen, Fear, Jones & Wessely · 2010 · Journal of Traumatic Stress 23(4): 430–436",
+  note: "The only cluster RCT of TRiM, the best-known peer-led risk-assessment model: twelve Royal Navy warships randomised, 1,559 personnel at baseline and 1,235 at 12–18 month follow-up. TRiM produced no significant difference in PTSD symptoms (PCL), psychological distress (GHQ-12), or internal and external stigma scores; the one signal was organisational, with disciplinary offences rising 1% on TRiM ships versus 21% on control ships. Read alongside the Cochrane debriefing review as the honest ceiling on peer-led early intervention: it may improve organisational climate and help-seeking pathways without measurably shifting symptoms, which is a reason to fund it as culture work rather than as treatment.",
+  access: "Free PDF",
+  url: "https://www.simonwessely.com/Downloads/Publications/Military/interventions/Greenberg%202010%20-%20cluster%20randomized%20trim.pdf",
+  pdf: "https://www.simonwessely.com/Downloads/Publications/Military/interventions/Greenberg%202010%20-%20cluster%20randomized%20trim.pdf"
+},
+{
+  cat: "Peer support",
+  title: "Guidelines for Peer Support in High-Risk Organizations: An International Consensus Study Using the Delphi Method",
+  meta: "Creamer, Varker, Bisson, Darte, Greenberg, Lau, Moreton, O'Donnell, Richardson, Ruzek, Watson & Forbes · 2012 · Journal of Traumatic Stress 25: 134–141",
+  note: "Ninety-two experts across 17 countries reached consensus on 62 of 77 statements (81%) covering eight domains of peer support programme design: goals, selection of peers, training and accreditation, the role of mental health professionals as clinical directors, role boundaries and confidentiality, access routes, welfare and supervision of the peer supporters themselves, and independent evaluation. It is explicit that peers provide empathic listening and pathway-finding, not therapy, and that peers must not carry ongoing 'client' relationships. This is the closest thing to a build specification for a whistleblower peer-support panel, and its insistence on supervision and load limits for peers addresses the main failure mode in survivor-led schemes.",
+  access: "Free PDF",
+  url: "https://www.ptsd.va.gov/professional/articles/article-pdf/id38475.pdf",
+  pdf: "https://www.ptsd.va.gov/professional/articles/article-pdf/id38475.pdf"
+},
+{
+  cat: "Peer support",
+  title: "What happens in Climate Cafés? Exploring responses to the psychological burdens of climate change in seven UK women",
+  meta: "Lucy Calabria & Elizabeth Marks · 2024 · The Cognitive Behaviour Therapist 17: e33",
+  note: "Interpretative phenomenological analysis of seven women who attended Climate Psychology Alliance facilitated cafés, interviewed at first attendance and again three months later. Four themes: awareness of planetary threat, action taken, a journey from isolation to connection, and lasting impact. Participants described having been silenced and isolated in their distress, and the café as the first place their concern was received rather than managed; outcomes were reduced shame, increased self-compassion and a sense of belonging with people who shared their reading of reality. Small and non-controlled, but it isolates the active ingredient most relevant here — the harm of being the only person in the room who takes the threat seriously, and the relief of a room where that is the baseline.",
+  access: "Open access",
+  url: "https://www.cambridge.org/core/journals/the-cognitive-behaviour-therapist/article/what-happens-in-climate-cafes-exploring-responses-to-the-psychological-burdens-of-climate-change-in-seven-uk-women/FF36635EAD6853BEAC5CC73B9C413DCD",
+  pdf: ""
+},
+
+/* ============ FAMILY IMPACTS ============ */
+{
+  cat: "Family impacts",
+  title: "\"Death Threats don't Just Affect You, They Affect Your Family\": Investigating the Impact of Whistleblowing on Family Identity",
+  meta: "Brian K. Richardson · 2023 · Management Communication Quarterly 37(2)",
+  note: "Interviews with 15 whistleblowers and 16 family members yielding a three-way typology — affirmed, wounded, and fragmented families — with outcomes hinging on social support processes and boundary management. The best single source for designing family-inclusive support, because it identifies the modifiable variables: how much the whistleblower discloses at home, and how the family sources outside support.",
+  access: "Paywalled",
+  url: "https://journals.sagepub.com/doi/abs/10.1177/08933189221108349",
+  pdf: ""
+},
+{
+  cat: "Family impacts",
+  title: "The Emotional Toll of Whistleblowing on Family Identity (accessible summary)",
+  meta: "Social Science Space · 2022",
+  note: "A readable summary of the Richardson study above, if you want the typology without the paywall.",
+  access: "Free web",
+  url: "https://www.socialsciencespace.com/2022/08/the-emotional-toll-of-whistleblowing-on-family-identity/",
+  pdf: ""
+},
+{
+  cat: "Family impacts",
+  title: "Experiences of Secondary Trauma amongst Spouses of Emergency Service Personnel",
+  meta: "Kerry Wheater & Charlene Erasmus · 2017 · Social Work/Maatskaplike Werk 53(4)",
+  note: "A qualitative study of eight spouses of emergency medical service personnel at three South African services (ER24, Netcare911, Hatzolah), using semi-structured interviews. Spouses described fear for their partner's safety, emotional contagion from hearing about incidents ('I can feel traumatised myself... it can be hard to hear'), social withdrawal and emotional numbing, and erosion of communication and shared time. The mechanism is the same in whistleblower households — the partner absorbs the threat narrative without any of the institutional standing or support that is offered, however thinly, to the person themselves — and it argues for support offers that are explicitly extended to family members.",
+  access: "Open access",
+  url: "https://scielo.org.za/scielo.php?script=sci_arttext&pid=S0037-80542017000400008",
+  pdf: "https://scielo.org.za/scielo.php?script=sci_arttext&pid=S0037-80542017000400008"
+},
+
+/* ============ PRACTICAL GUIDES ============ */
+{
+  cat: "Practical guides",
+  title: "When the Process Becomes Part of the Harm: Mental Health and Litigants in Person in the Employment Tribunal",
+  meta: "John Barwell · 2026 · Legal Lens (England & Wales)",
+  note: "Practitioner analysis of self-represented claimants in the UK employment tribunal — the forum where most whistleblowing detriment claims land, often after legal funds run out. It maps how unrepresented claimants lose 'filtration and distance': no intermediary separates legally relevant facts from emotionally charged ones, and disclosure, witness statements, and cross-examination force repeated re-exposure to the original workplace events while long delays fuse personal wellbeing to the legal outcome. Grounded in the Employment Tribunal Procedure Rules 2024 and Presidential Guidance on Vulnerable Parties and Witnesses, it proposes concrete participation adjustments — a practical checklist for anyone supporting a whistleblower heading into tribunal alone.",
+  access: "Free web",
+  url: "https://legallens.org.uk/when-the-process-becomes-part-of-the-harm-mental-health-and-litigants-in-person-in-the-employment-tribunal/",
+  pdf: ""
+},
+{
+  cat: "Practical guides",
+  title: "Whistleblowing: A Practical Guide",
+  meta: "Brian Martin · 2013 · Irene Publishing · CC BY-SA",
+  note: "Twelve chapters drawn from 30+ years advising hundreds of whistleblowers: seven common traps, personal assessment, preparation, low-profile operations, official channels, leaking, building support, surviving, and whistleblower groups. The operational counterpart to the clinical literature — the \"Personal assessment\" and \"Surviving\" chapters adapt almost directly into pre-disclosure counselling protocols.",
+  access: "Free PDF",
+  url: "https://www.bmartin.cc/pubs/13wb.html",
+  pdf: "https://commonslibrary.org/wp-content/uploads/Whistleblowing-A-Practical-Guide.pdf"
+},
+{
+  cat: "Practical guides",
+  title: "Official Channels",
+  meta: "Brian Martin · 2020 · Irene Publishing",
+  note: "Systematic case for why formal grievance procedures, ombudsmen and anti-corruption bodies predictably fail whistleblowers — they give \"the appearance of a solution\" while leaving the problem intact. Essential for expectation-setting: a large share of retaliation trauma comes from the slow discovery that official channels will not help, so support design must anticipate that specific disillusionment.",
+  access: "Free PDF",
+  url: "https://www.bmartin.cc/pubs/20oc/",
+  pdf: "https://www.bmartin.cc/pubs/20oc/20oc-print.pdf"
+},
+{
+  cat: "Practical guides",
+  title: "Whistleblowers: Broken Lives and Organizational Power",
+  meta: "C. Fred Alford · 2001 · Cornell University Press",
+  note: "The single best psychological account of what happens to whistleblowers, built from interviews with whistleblowers, their families, lawyers and therapists. Its core claim — most do not win, are not treated as heroes, and suffer identity annihilation rather than mere career damage — should set the baseline expectation for any support programme. Free borrow via Internet Archive.",
+  access: "Book",
+  url: "https://archive.org/details/whistleblowers00cfre",
+  pdf: ""
+},
+{
+  cat: "Practical guides",
+  title: "Whistleblowing: Toward a New Theory",
+  meta: "Kate Kenny · 2019 · Harvard University Press",
+  note: "Argues whistleblowing is a social act and that responsibility for the whistleblower's fate is collective, not individual — the strongest theoretical grounding for why a field should build institutional support rather than expect individual resilience. Introduces \"affective recognition,\" which is essentially a design spec for peer support.",
+  access: "Book",
+  url: "https://www.degruyterbrill.com/document/doi/10.4159/9780674239715/html",
+  pdf: ""
+},
+{
+  cat: "Practical guides",
+  title: "The Corporate Whistleblower's Survival Guide: A Handbook for Committing the Truth",
+  meta: "Tom Devine & Tarek F. Maassarani · 2011 · Berrett-Koehler",
+  note: "Step-by-step guide covering before, during and after disclosure: rights, evidence and legal strategy, common retaliation tactics, and working with activists, politicians and media. Explicitly framed around keeping sanity, relationships and careers intact, so it pairs well with clinical support; the taxonomy of retaliation tactics is useful for normalising client experience.",
+  access: "Book",
+  url: "https://whistleblower.org/press/corporate-whistleblowers-survival-guide-published/",
+  pdf: ""
+},
+{
+  cat: "Practical guides",
+  title: "Speaking Up for Science: A Guide to Whistleblowing for Federal Employees",
+  meta: "Government Accountability Project · 2018",
+  note: "Practitioner guide covering the WPA and WPEA, pre-disclosure precautions, documentation strategy, internal versus external routing, anonymity, working with media, and six case studies of scientists. The most directly reusable operational document on the scientific side.",
+  access: "Free PDF",
+  url: "https://whistleblower.org/",
+  pdf: "https://whistleblower.org/wp-content/uploads/2018/11/GAP_Federal-Employees-Whistleblower-Guide.pdf"
+},
+{
+  cat: "Practical guides",
+  title: "Developments in Whistleblowing Research 2015 (full edited volume)",
+  meta: "David Lewis & Wim Vandekerckhove (eds.) · 2015 · International Whistleblowing Research Network",
+  note: "Whole-book open access. Contains the Fotaki/Kenny/Scriver mental-health chapter and Kenny's \"Constructing Selves: Whistleblowing and the Role of Time\" on how protracted disputes erode identity — the temporal dimension being a key support-design variable.",
+  access: "Free PDF",
+  url: "https://gala.gre.ac.uk/id/eprint/14461/",
+  pdf: "https://gala.gre.ac.uk/id/eprint/14461/4/14461_VANDEKERCKHOVE_Developments_in_Whistleblowing_Research_2015.pdf"
+},
+{
+  cat: "Practical guides",
+  title: "Mental Health Professionals: Information for Radiation Emergencies (REMM)",
+  meta: "U.S. Department of Health and Human Services · ongoing · Radiation Emergency Medical Management (REMM)",
+  note: "The US federal curated index of psychological guidance for radiation incidents: psychological first aid training materials including the WHO orientation, the phases-of-disaster-response literature, emergency risk communication frameworks for terrorism events, and research on responder willingness to work and radiation-related anxiety. It is a signposting resource rather than a protocol, and is honest about that. Useful as a fast orientation for a clinician who suddenly has a nuclear-sector client and needs the radiation-specific literature in one place.",
+  access: "Free web",
+  url: "https://remm.hhs.gov/remm_MentalHealth.htm",
+  pdf: ""
+},
+{
+  cat: "Practical guides",
+  title: "Psychological First Aid: Field Operations Guide, 2nd Edition",
+  meta: "Brymer, Jacobs, Layne, Pynoos, Ruzek, Steinberg, Vernberg & Watson · 2006 · National Child Traumatic Stress Network & National Center for PTSD",
+  note: "The standard PFA manual, built around eight core actions: contact and engagement, safety and comfort, stabilisation, information gathering on current needs, practical assistance, connection with social supports, information on coping, and linkage with collaborative services. The guide is candid that the model rests on expert consensus and component-level research rather than trial evidence, which is precisely why it is a safer default than debriefing — it does not require the person to narrate the event. For a whistleblower in the acute post-disclosure period, the practical-assistance and linkage actions map onto exactly the concrete needs (income, legal, housing, safety) that dominate early distress.",
+  access: "Free PDF",
+  url: "https://www.nctsn.org/resources/psychological-first-aid-pfa-field-operations-guide-2nd-edition",
+  pdf: "https://www.nctsn.org/sites/default/files/resources/pfa_field_operations_guide.pdf"
+},
+{
+  cat: "Practical guides",
+  title: "Skills for Psychological Recovery (SPR): Field Operations Guide",
+  meta: "National Child Traumatic Stress Network & National Center for PTSD · 2020 (rev.) · NCTSN",
+  note: "The designed successor to Psychological First Aid, intended for the weeks and months after an event rather than the first hours, delivered by trained non-specialists across six core skill modules with worksheets included in the manual. It is skills-based and secondary-prevention oriented, so it fills the gap the Cochrane debriefing review leaves open — structured support that does not require re-narration of the trauma and does not require a therapist. Directly usable by whistleblower support organisations whose staff and peer mentors are not clinicians but who are carrying people through a months-long retaliation process.",
+  access: "Free PDF",
+  url: "https://www.nctsn.org/resources/skills-for-psychological-recovery",
+  pdf: "https://www.nctsn.org/sites/default/files/resources/special-resource/spr_complete_english.pdf"
+},
+{
+  cat: "Practical guides",
+  title: "Handbook of Climate Psychology",
+  meta: "Climate Psychology Alliance · UK · freely distributed, revised edition",
+  note: "A working manual for therapists and facilitators, written collectively and released as a commons. Its central instruction is not to treat the anxiety away: \"rather than attempting to rid people of anxiety, therapists can support individuals and communities to build strong containers\" that permit emotional expression without collapse or avoidance — and it warns that if eco-anxiety is treated as a pathology \"then the forces of denial will have won\", reframing distress as a long-overdue outbreak of sanity. It covers containment as a relational, group and cultural task, Climate Café practice, and working with despair by moving towards difficult emotion rather than away. The most usable free practitioner text for briefing a clinician panel that has never worked with catastrophic-risk clients.",
+  access: "Free PDF",
+  url: "https://www.climatepsychologyalliance.org/images/files/handbookofclimatepsychology.pdf",
+  pdf: "https://www.climatepsychologyalliance.org/images/files/handbookofclimatepsychology.pdf"
+},
+
+/* ============ AI SECTOR ============ */
+{
+  cat: "AI sector",
+  title: "The Tech Worker Handbook",
+  meta: "Ifeoma Ozoma / Earthseed · 2021 · techworkerhandbook.org",
+  note: "Free pre-disclosure resource for tech workers weighing whether to speak out, organised as legal, media, security and stories guides. It is explicit that it is not a call to whistleblow but preparation for people who have already decided, and it opens with the warning not to open it on a company device because the employer can and probably will see the visit — the single most practical piece of pre-disclosure advice in this collection. There is no mental-health section and no service behind it, so a worker reading it still needs a human body elsewhere; pair it with the directory.",
+  access: "Free web",
+  url: "https://techworkerhandbook.org/",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "AI Whistleblower Initiative (AIWI), formerly OAISIS",
+  meta: "Founded by Karl Koch as OAISIS; rebranded July 2025; hosted under Whistleblower Netzwerk e.V. (Germany)",
+  note: "The dedicated support organisation for frontier-AI insiders, offering five linked services: Third Opinion, the Contact Hub, the Defense Fund, an opsec toolkit, and a preparedness primer. Important for your purposes: AIWI does not advertise an in-house psychosocial or counselling offering. That gap is the clearest opening in this ecosystem.",
+  access: "Service",
+  url: "https://aiwi.org/",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "Third Opinion — Anonymous Expert Consultation for AI Workers",
+  meta: "AIWI · launched 2025",
+  note: "A self-hosted GlobaLeaks instance reachable over Tor (dedicated servers, full-disk and DB encryption, German jurisdiction, third-party audits, data deleted after 21 days of inactivity) through which staff strip identifying detail from a question and route it to vetted independent experts. Explicitly not a whistleblowing platform — it imposes no duty to act on the answer, which makes it the lowest-commitment entry point and the natural place to attach a wellbeing touchpoint.",
+  access: "Service",
+  url: "https://aiwi.org/third-opinion/",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "AI Whistleblower Defense Fund",
+  meta: "AIWI, channeling three vetted grantmakers — LASST, Psst.org, The Signals Network",
+  note: "Covers attorney and court fees, investigation costs, and — critically — mental health support, security costs and living expenses, but only via Psst.org and The Signals Network; LASST funds legal expenses only. The page benchmarks retaliation cases at $20,000–$200,000+ in legal fees alone.",
+  access: "Service",
+  url: "https://aiwi.org/ai-whistleblower-defense-fund/",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "AIWI Contact Hub",
+  meta: "AIWI · launched 2025",
+  note: "Routes insiders to Psst, The Signals Network, Whistleblower Aid, WHISPeR (ExposeFacts), Government Accountability Project, Protect (UK), and Whistleblower Netzwerk e.V. Psychological counselling is mentioned generically rather than itemised per organisation — verify directly with each before referring anyone.",
+  access: "Free web",
+  url: "https://aiwi.org/contact-hub/",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "The AI Lab Preparedness Primer",
+  meta: "AI Whistleblower Initiative · 2025 · AIWI (live 60-minute course)",
+  note: "A 60-minute course in four parts: recognising a concerning situation and why people rationalise it away; reporting channels inside the company, to regulators, and the legal protections that apply; documentation, digital security and the mistakes people commonly make; and how to support someone who confides in you. It is aimed at the people around frontier lab staff — colleagues, friends and family — as much as at employees. Part 4 is the only published AI-sector material found in this research that addresses the emotional load directly, covering how to listen without giving bad advice and how to look after yourself while carrying someone else's concern. Booked as a live session with a human breakout, so treat it as training rather than a document.",
+  access: "Service",
+  url: "https://aiwi.org/primer/",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "A Right to Warn about Advanced Artificial Intelligence (open letter)",
+  meta: "13 current and former OpenAI and Google DeepMind employees · 4 June 2024",
+  note: "Four principles addressed to frontier labs: no non-disparagement enforcement on risk concerns, a verifiably anonymous channel to the board and regulators, a culture of open criticism, and no retaliation for public disclosure after other processes fail. Endorsed by Bengio, Hinton and Russell.",
+  access: "Free web",
+  url: "https://righttowarn.ai/",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "Case study: Right to Warn and Daniel Kokotajlo",
+  meta: "AIWI",
+  note: "The best single narrative of the personal cost. Kokotajlo's refusal to sign OpenAI's non-disparagement agreement cost him roughly $1.7–2M in vested equity, about 85% of his family's net worth, before media coverage forced a policy reversal. Documents the ad hoc support that materialised and argues individual courage cannot substitute for structural protection.",
+  access: "Free web",
+  url: "https://aiwi.org/case-studies/right-to-warn-and-daniel-kokotajlo/",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "\"The Stakes Are Incredibly High\": Two Former OpenAI Employees on Whistleblower Protections",
+  meta: "Billy Perrigo & Will Henshall · TIME · 5 June 2024",
+  note: "First-person accounts from William Saunders and Daniel Kokotajlo on what speaking out actually costs. Saunders: \"By speaking to you I might never be able to access vested equity worth millions of dollars.\" The clearest primary-source material on the lived experience of AI lab insiders raising concerns.",
+  access: "Free web",
+  url: "https://time.com/6985866/openai-whistleblowers-interview-google-deepmind/",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "The OpenAI Files",
+  meta: "The Midas Project & The Tech Oversight Project · 2025",
+  note: "A documented archive of governance, transparency and safety concerns, including lifetime non-disparagement agreements backed by equity forfeiture, pressure on safety staff to compress testing, and allegations that employees were barred from warning regulators. The evidence base for why AI whistleblowers expect retaliation.",
+  access: "Free web",
+  url: "https://www.openaifiles.org/",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "Psst.org / Psst Safe (information escrow)",
+  meta: "Psst.org · co-founded by Jennifer Gibson",
+  note: "An information escrow: an insider deposits information in an encrypted safe, and it is only acted on when it matches another person's concern — converting a lone whistleblower into a group and diluting individual exposure. Their advisory explicitly spans legal, media and psychosocial dimensions, and Psst is one of two Defense Fund grantmakers that will fund mental health support.",
+  access: "Service",
+  url: "https://psst.org/",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "The Midas Project",
+  meta: "Founded by Tyler Johnston · 2024 · US 501(c)(3)",
+  note: "An independent watchdog tracking whether AI companies honour their own stated safety commitments, via scorecards, incident monitoring and investigations. Relevant as a corroboration partner — an insider's concern can sometimes be substantiated against Midas's public record without the insider disclosing anything.",
+  access: "Free web",
+  url: "https://www.themidasproject.com/about",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "AI Whistleblower Protection Act (S.1792 / H.R.3460, 119th Congress)",
+  meta: "Sen. Chuck Grassley et al., introduced 15 May 2025 · not yet enacted as of 2026",
+  note: "Would void contractual waivers and NDAs blocking disclosures to the federal government and Congress, protect reports of substantial and specific danger to public safety even absent any legal violation, and provide reinstatement, back pay and damages. Check the current docket before citing status.",
+  access: "Free web",
+  url: "https://www.congress.gov/bill/119th-congress/senate-bill/1792",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "Protecting AI Whistleblowers",
+  meta: "Charlie Bullock & Mackenzie Arnold · Lawfare · 25 June 2025",
+  note: "The clearest legal analysis of why AI needs bespoke whistleblower protection: existing statutes protect reports of illegality, but AI harms typically arise where no regulation yet exists, so a lawful-but-dangerous disclosure is unprotected. Explains how the proposed Act closes that gap.",
+  access: "Free web",
+  url: "https://www.lawfaremedia.org/article/protecting-ai-whistleblowers",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "Mental health challenges in the AI safety ecosystem seem like a big problem",
+  meta: "Julian Hazell · 2026 · EA Forum / Third Thing",
+  note: "The only quantified account this search could verify of psychological strain inside the AI-risk community. It reports Spencer Greenberg's survey of 80 people working on existential risk, AI safety and related high-impact causes: 68% struggled to switch off from work, 60% reported imposter syndrome, 59% burnout, 54% anxiety or worry, 29% hopelessness or depression, and 45% had considered leaving their role; the median respondent reported six distinct problems and over half said these moderately impaired their effectiveness. Hazell's diagnosis is chronic strain rather than clinical disorder, and his recommendations — curated networks of therapists who already understand the work, peer-support groups, and dismantling norms that valorise overwork — are exactly the design questions a whistleblower support service faces. Treat the numbers as indicative: small, self-selected, non-peer-reviewed.",
+  access: "Free web",
+  url: "https://forum.effectivealtruism.org/posts/ews9xbzjGGfR64oum/mental-health-challenges-in-the-ai-safety-ecosystem-seem",
+  pdf: ""
+},
+{
+  cat: "AI sector",
+  title: "Letter from Senator Chuck Grassley to OpenAI CEO Sam Altman on restrictive NDAs",
+  meta: "Sen. Charles E. Grassley, Ranking Member, Senate Committee on the Budget · 1 August 2024 · U.S. Senate",
+  note: "Primary document. Following whistleblower complaints to the SEC alleging that OpenAI's employment, severance, non-disparagement and nondisclosure agreements were illegally restrictive and blocked disclosure of safety concerns to regulators, Grassley demanded by 15 August 2024 that OpenAI confirm what restrictive language it had removed, produce every record since 2023 of an employee asking permission to speak to federal authorities and whether that permission was granted, and disclose all SEC investigations since 2023. The letter also cites reporting that the GPT-4o safety team was rushed through its testing protocol. The record of employees having to seek corporate permission to talk to a regulator is the cleanest documentary evidence that the silencing mechanism in this sector is contractual, not statutory.",
+  access: "Free PDF",
+  url: "https://www.grassley.senate.gov/imo/media/doc/grassley_to_openai_-_ndas.pdf",
+  pdf: "https://www.grassley.senate.gov/imo/media/doc/grassley_to_openai_-_ndas.pdf"
+},
+
+/* ============ BIOSECURITY ============ */
+{
+  cat: "Biosecurity",
+  title: "Consequences of Whistleblowing for the Whistleblower in Misconduct in Science Cases",
+  meta: "Lubalin, Ardini & Matheson · Research Triangle Institute for ORI · 1995",
+  note: "Survey of 68 science whistleblowers from closed misconduct cases: ~69% experienced adverse outcomes, 12% lost jobs, 21% lost funding, 43% were pressured to drop allegations, 40% faced counter-allegations, 25% were ostracised, 56% perceived definite stigma, 68% would do it again. University administrators caused 88% of severe career damage. Still the only quantitative baseline that exists for this population.",
+  access: "Free PDF",
+  url: "https://ori.hhs.gov/whistleblowers",
+  pdf: "https://ori.hhs.gov/sites/default/files/consequences_0.pdf"
+},
+{
+  cat: "Biosecurity",
+  title: "Whistleblowers — HHS Office of Research Integrity",
+  meta: "HHS Office of Research Integrity",
+  note: "The canonical US entry point for life-science research-integrity disclosures: links 42 CFR 93, ORI guidelines for institutions and whistleblowers, retaliation-complaint guidance, and the whistleblower's conditional privilege.",
+  access: "Free web",
+  url: "https://ori.hhs.gov/whistleblowers",
+  pdf: ""
+},
+{
+  cat: "Biosecurity",
+  title: "The Whistleblower's Bill of Rights",
+  meta: "Commission on Research Integrity / ORI",
+  note: "Seven enumerated rights for research whistleblowers — freedom to disclose, protection from retaliation, fair and impartial procedures, timely resolution, vindication — each paired with a reciprocal responsibility. A ready-made normative template if you want to publish standards for a biosecurity context.",
+  access: "Free web",
+  url: "https://ori.hhs.gov/whistleblowers-bill-rights-appendix",
+  pdf: ""
+},
+{
+  cat: "Biosecurity",
+  title: "HHS Scientific Integrity Policy",
+  meta: "U.S. Department of Health and Human Services · finalized Sep 2024, updated Mar 2026",
+  note: "Establishes the HHS Scientific Integrity Official, permits anonymous reporting of scientific-integrity loss by any individual, and commits HHS to protect good-faith reporters from retaliation. Covers CDC, NIH, FDA and ASPR — the agencies where biosecurity insiders sit.",
+  access: "Free PDF",
+  url: "https://www.hhs.gov/about/agencies/asa/ocio/scientific-integrity/index.html",
+  pdf: "https://www.hhs.gov/sites/default/files/hhs-scientific-integrity-policy.pdf"
+},
+{
+  cat: "Biosecurity",
+  title: "Whistleblower Protection Information — HHS Office of Inspector General",
+  meta: "HHS OIG",
+  note: "Often missed and often decisive: covers employees of HHS grantees, subgrantees, contractors and subcontractors under 41 U.S.C. §4712, which is how most academic and non-profit life scientists on NIH money are actually protected, since they are not federal employees.",
+  access: "Free web",
+  url: "https://oig.hhs.gov/about-oig/whistleblower/",
+  pdf: ""
+},
+{
+  cat: "Biosecurity",
+  title: "Disclosure of Wrongdoing — U.S. Office of Special Counsel",
+  meta: "U.S. Office of Special Counsel",
+  note: "The statutory channel for current and former federal employees and applicants. Two of the six protected categories map directly onto biosecurity: a substantial and specific danger to public health or safety, and censorship of research or technical information.",
+  access: "Free web",
+  url: "https://www.osc.gov/services/disclosure-of-wrongdoing/overview/",
+  pdf: ""
+},
+{
+  cat: "Biosecurity",
+  title: "NIH Guidelines Incident Reporting",
+  meta: "NIH Office of Science Policy · December 2023",
+  note: "Defines what must be reported to NIH OSP — containment breaches, overt exposures, failure to obtain IBC approval — and the timeframes. Note the structural gap: the policy assigns reporting duty to the institution, IBC, BSO or PI and says nothing about anonymity or protection for an individual reporter. Design around it.",
+  access: "Free web",
+  url: "https://osp.od.nih.gov/policies/incident-reporting-december-2023/",
+  pdf: ""
+},
+{
+  cat: "Biosecurity",
+  title: "Public Health — Government Accountability Project",
+  meta: "Government Accountability Project",
+  note: "GAP's public-health arm: advocacy, disclosure support (packaging allegations for agencies and press), and retaliation defence for whistleblowers on drugs, devices, contaminants and food integrity. The closest existing analogue on the bio side to what you are building.",
+  access: "Service",
+  url: "https://whistleblower.org/public-health/",
+  pdf: ""
+},
+{
+  cat: "Biosecurity",
+  title: "Legal Services — Climate Science Legal Defense Fund",
+  meta: "CSLDF",
+  note: "Free, confidential legal consultation and pro bono representation for scientists in all disciplines facing harassment, litigation, invasive records requests, or pursuing scientific-integrity and whistleblower complaints. Explicitly handles cases where a scientist's interests diverge from their institution's — the clearest model for a discipline-specific scientist defence fund.",
+  access: "Service",
+  url: "https://www.csldf.org/legal-services/",
+  pdf: ""
+},
+{
+  cat: "Biosecurity",
+  title: "Whistleblowers — Public Employees for Environmental Responsibility (PEER)",
+  meta: "PEER",
+  note: "Pro bono representation for government employees at all levels, explicitly including anonymous disclosure routes and biosafety researchers among its example clients.",
+  access: "Service",
+  url: "https://peer.org/areas-of-work/whistleblowers/",
+  pdf: ""
+},
+{
+  cat: "Biosecurity",
+  title: "Evi Emmenegger: Blowing the Whistle on Biosafety",
+  meta: "PEER · 17 October 2023",
+  note: "The best-documented US biosafety-specific retaliation case: a USGS microbiologist with 28 years of excellent ratings reported six months of pathogen-contaminated wastewater discharge, had her scientific-integrity complaint dismissed, and was suspended over a year and removed before reinstatement. Her team pursued claims for pain and suffering plus medical and counselling expenses.",
+  access: "Free web",
+  url: "https://peer.org/evi-emmenegger-blowing-the-whistle-on-biosafety/",
+  pdf: ""
+},
+{
+  cat: "Biosecurity",
+  title: "Resources for Federal Scientists",
+  meta: "Union of Concerned Scientists",
+  note: "A curated referral hub: know-your-rights guides, the Federal Workers Legal Defense Network, GAP's whistleblowing guide, \"Make a Note to the Record\" documentation practice, online-security pocket guides, and crisis and privacy services. A working example of the referral-directory layer you will need.",
+  access: "Free web",
+  url: "https://www.ucs.org/resources/resources-federal-scientists",
+  pdf: ""
+},
+{
+  cat: "Biosecurity",
+  title: "Protecting whistle-blowers in the EU (Briefing PE 747.103)",
+  meta: "European Parliamentary Research Service · September 2024",
+  note: "Clear summary of Directive (EU) 2019/1937: three-tiered reporting (internal → external authority → public disclosure), the 12 covered policy areas including product safety and public health, and transposition status.",
+  access: "Free PDF",
+  url: "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2023)747103",
+  pdf: "https://www.europarl.europa.eu/RegData/etudes/BRIE/2023/747103/EPRS_BRI(2023)747103_EN.pdf"
+},
+{
+  cat: "Biosecurity",
+  title: "The European Code of Conduct for Research Integrity (Revised Edition 2023)",
+  meta: "ALLEA · 2023 · binding for Horizon Europe grantees",
+  note: "§2.1 requires institutions to protect bona fide whistleblowers, explicitly noting that early-career and short-term-contract researchers are particularly vulnerable; §3.2 requires their career prospects be safeguarded during investigations.",
+  access: "Free PDF",
+  url: "https://allea.org/code-of-conduct/",
+  pdf: "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/guidance/european-code-of-conduct-for-research-integrity_horizon_en.pdf"
+},
+{
+  cat: "Biosecurity",
+  title: "A Survey of Attitudes and Actions on Dual Use Research in the Life Sciences (focus group findings)",
+  meta: "National Research Council Committee on Assessing Fundamental Attitudes of Life Scientists · 2009 · National Academies Press",
+  note: "Focus groups with working life scientists on how they understand dual-use risk. Participants' knowledge was largely superficial unless their job forced the issue, with one noting that essentially no one learns about dual use outside a direct obligation to it; awareness was markedly lower away from Washington; and the committee found no consensus in the scientific community on how much concern misuse warrants. Systematic graduate training was effectively absent. This is the baseline explaining why a researcher who does raise a dual-use concern is often isolated: there is no shared professional norm to appeal to, and no colleague cohort primed to recognise the concern as legitimate.",
+  access: "Free web",
+  url: "https://www.ncbi.nlm.nih.gov/books/NBK214759/",
+  pdf: ""
+},
+{
+  cat: "Biosecurity",
+  title: "Biosecurity and Dual-Use Research: Gaining Function - But at What Cost?",
+  meta: "Kathleen M. Vogel, Andrea J. Ozin & Jonathan E. Suk · 2015 · Frontiers in Public Health 3:13",
+  note: "An editorial framing of the gain-of-function controversy over airborne-transmissible H5N1 and the governance vacuum it exposed. The authors argue that scientist-led self-governance is increasingly in question while top-down state approaches have also failed, and that containment depends less on facility design than on the trained people working inside, the implementation of regulations and robust risk-based approaches. That framing matters for whistleblower support because it locates safety in individual judgement while offering those individuals no protected route to act on it.",
+  access: "Open access",
+  url: "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2015.00013/full",
+  pdf: "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2015.00013/pdf"
+},
+{
+  cat: "Biosecurity",
+  title: "COVID scientists in the public eye need protection from threats (Nature survey of 321 researchers)",
+  meta: "Nature editorial, reporting a Nature survey · 13 October 2021 · Nature 598: 236 (d41586-021-02757-3)",
+  note: "Of 321 scientists who had spoken to the media about COVID-19, 47 (about 15%) had received death threats and 72 had received threats of physical or sexual violence. Roughly a fifth of those who reported death threats to their employer received no institutional support whatsoever, and researchers subjected to frequent trolling said they were less likely to speak to the media again — a documented chilling effect on public-interest scientific speech. The respondents were self-selecting, so this is not a prevalence estimate, but as a description of the hazard it is directly on point: a biosecurity insider who goes public should be prepared for threats against them and their family, and should assume their employer may offer nothing.",
+  access: "Free web",
+  url: "https://www.nature.com/articles/d41586-021-02757-3",
+  pdf: ""
+},
+
+/* ============ CBRNE ============ */
+{
+  cat: "CBRNE",
+  title: "A 25 Year Retrospective Review of the Psychological Consequences of the Chernobyl Accident",
+  meta: "Evelyn J. Bromet, Johan M. Havenaar & Lin T. Guey · 2011 · Clinical Oncology 23(4)",
+  note: "The standard synthesis of the finding that mental health, not radiation dose, was the largest public health consequence of Chernobyl. Eleven years after the accident 44.0% of evacuee mothers had lifetime depression versus 29.7% of controls; at nineteen years 19.7% had Chernobyl-related PTSD versus 7.5%; 43.6% of Latvian liquidators had mood or psychosomatic disorders and Estonian liquidators showed elevated suicide mortality (SMR 1.52, 95% CI 1.01-2.19). It also documents how the affected population was labelled as damaged and how that label became self-fulfilling. For anyone supporting a nuclear or biosecurity insider, this is the baseline evidence that the psychosocial fallout of a CBRN event outlasts and outweighs the physical one, and that being marked as contaminated is itself the injury.",
+  access: "Free PDF",
+  url: "https://renaissance.stonybrookmedicine.edu/sites/default/files/Bromet_Chernobyl_article.pdf",
+  pdf: "https://renaissance.stonybrookmedicine.edu/sites/default/files/Bromet_Chernobyl_article.pdf"
+},
+{
+  cat: "CBRNE",
+  title: "A Framework for Mental Health and Psychosocial Support in Radiological and Nuclear Emergencies",
+  meta: "World Health Organization · 2020 · WHO (ISBN 9789240015456)",
+  note: "A 54-page WHO framework that formally integrates MHPSS into radiation emergency preparedness and response, on the stated premise that mental health and psychosocial consequences can outweigh the direct physical health impacts of exposure. Covers planning, workforce roles, risk communication and the management of stigma toward exposed populations and responders, and is licensed CC BY-NC-SA for reuse. Useful as the authoritative reference a support organisation can cite when arguing that psychosocial care is part of nuclear safety obligations rather than an optional extra.",
+  access: "Free PDF",
+  url: "https://www.who.int/publications/i/item/9789240015456",
+  pdf: "https://iris.who.int/server/api/core/bitstreams/78e1ca93-4c91-4f27-a2d4-72285d6447f0/content"
+},
+{
+  cat: "CBRNE",
+  title: "Practical Guidance for Mental Health and Psychosocial Support in Radiological and Nuclear Emergencies",
+  meta: "OECD Nuclear Energy Agency · 2024 · OECD NEA",
+  note: "The operational companion to the WHO framework: 28 recommended actions with 12 implementation sheets spanning preparedness, response and recovery. Action 8 requires stress-management protocols for first responders, clean-up and plant workers and for their families, and the guidance treats stigma and discrimination as structural problems to be addressed in laws, policies and organisational practice rather than as individual coping failures. The clearest published statement that nuclear-sector employers owe a duty of psychological care to the workers who stay inside the plant, which is the population whistleblowers in that sector come from.",
+  access: "Free PDF",
+  url: "https://www.oecd-nea.org/upload/docs/application/pdf/2024-10/practical_guidance_for_mental_health_and_psychosocial_support_in_radiological_and_nuclear_emergencies_2024_7655.pdf",
+  pdf: "https://www.oecd-nea.org/upload/docs/application/pdf/2024-10/practical_guidance_for_mental_health_and_psychosocial_support_in_radiological_and_nuclear_emergencies_2024_7655.pdf"
+},
+{
+  cat: "CBRNE",
+  title: "Public responses to the Salisbury Novichok incident: a cross-sectional survey of anxiety, anger, uncertainty, perceived risk and avoidance behaviour",
+  meta: "G. James Rubin, Rebecca Webster, Richard Amlôt et al. · 2020 · BMJ Open 10: e036071",
+  note: "A survey of 500 Salisbury residents conducted three to five weeks after the 2018 Novichok poisonings. 40.6% reported some anxiety and 7.0% high anxiety, 29.8% anger, 30.6% uncertainty, 18.6% avoidance of parts of the city, but only 5.2% perceived a personal health risk; most highly anxious respondents had never been to a contaminated location. The gap between measured exposure and felt threat is the core dynamic in chemical incidents, and it is the same dynamic that makes a chemical or biological insider's warning both credible to the public and inconvenient to the institution being warned about.",
+  access: "Open access",
+  url: "https://eprints.whiterose.ac.uk/id/eprint/164610/3/e036071.full.pdf",
+  pdf: "https://eprints.whiterose.ac.uk/id/eprint/164610/3/e036071.full.pdf"
+},
+{
+  cat: "CBRNE",
+  title: "The Tokyo subway sarin attack has long-term effects on survivors: A 10-year study started 5 years after the terrorist incident",
+  meta: "Aya Sugiyama, Tsuyoshi Matsuoka, Kanon Sakamune et al. · 2020 · PLOS ONE 15(6): e0234967",
+  note: "Ten years of annual health questionnaires from 747 survivors of the 1995 Aum Shinrikyo sarin attack, beginning five years post-event. Post-traumatic stress responses ran at 35.1% overall (28.4% men, 43.3% women) against a Japanese lifetime PTSD prevalence of about 1.3%, and the passage of time did not reduce risk; roughly 40% still reported intrusive recollections and fear of places linked to the event a decade or more later. The longest chemical-attack follow-up available, and the strongest argument that support for people exposed to a chemical event must be planned in years, not weeks.",
+  access: "Open access",
+  url: "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0234967",
+  pdf: "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0234967&type=printable"
+},
+{
+  cat: "CBRNE",
+  title: "Psychosocial effects of the Fukushima disaster and current tasks: Differences between natural and nuclear disasters",
+  meta: "Masaharu Maeda, Misari Oe & Yuriko Suzuki · 2018 · Journal of the National Institute of Public Health 67(1)",
+  note: "The best short account of what makes a nuclear disaster psychosocially distinct: probable PTSD in 21.6% of adults at ten months, depression at 14.6% (2012) falling only to 9.7% (2014) against a 3% national baseline, problem drinking around 20% in men, and 83 certified disaster-related suicides in Fukushima within five years, far above other tsunami-hit prefectures. Over 60% initially believed radiation would cause genetic harm, and young women concealed their Fukushima origin for fear of judgement about future pregnancy. The self-stigma mechanism described here, where people hide their association with a contaminated institution, maps directly onto how nuclear and biosafety workers describe their post-disclosure social position.",
+  access: "Free PDF",
+  url: "https://www.niph.go.jp/journal/data/67-1/201867010007.pdf",
+  pdf: "https://www.niph.go.jp/journal/data/67-1/201867010007.pdf"
+},
+{
+  cat: "CBRNE",
+  title: "NRC's Reprisal Study Reveals Safety Agency Has a Chilled Work Environment",
+  meta: "Dave Lochbaum · 2018 · Union of Concerned Scientists (All Things Nuclear)",
+  note: "An analysis of the NRC's own internal study of reprisal, drawing on the agency's safety culture and climate survey data. Only 64% of NRC staff believed truth could go up the chain of command without fear of reprisal, 68% felt they could raise any concern without fear of retaliation, 20% had heard of someone suffering negative reactions for voicing a differing view in the past year, and 100% of surveyed Differing Professional Opinion filers reported negative consequences for filing. The regulator that requires licensees to fix chilled work environments meets its own definition of one, which is the most concrete evidence available that formal internal channels in the nuclear sector do not protect the people who use them.",
+  access: "Free web",
+  url: "https://blog.ucs.org/dlochbaum/nrc-reprisal-study/",
+  pdf: ""
+},
+{
+  cat: "CBRNE",
+  title: "Mass casualty decontamination guidance and psychosocial aspects of CBRN incident management: A review and synthesis",
+  meta: "Holly Carter & Richard Amlôt · 2016 · PLoS Currents Disasters 8",
+  note: "Two structured reviews of decontamination guidance documents against the behavioural science evidence, concluding that psychosocial aspects of incident management receive limited attention in current guidance. The synthesis identifies five neglected areas: public behaviour during incidents, responder management, emergency communication, privacy and dignity, and support for vulnerable people, and shows that respectful communication materially speeds and improves decontamination compliance. Relevant to anyone building CBRN response protocols, and a documented instance of technical guidance systematically omitting the human dimension that frontline staff are left to absorb.",
+  access: "Free web",
+  url: "https://researchportal.ukhsa.gov.uk/en/publications/mass-casualty-decontamination-guidance-and-psychosocial-aspects-o",
+  pdf: ""
+},
+{
+  cat: "CBRNE",
+  title: "Learnings from Bhopal Gas Tragedy: Psychosocial Impacts and Interventions",
+  meta: "S. Harshavardhini & Subhasis Bhadra · 2026 · in Psychosocial and Mental Health Support for Disaster Management in India, Palgrave Macmillan",
+  note: "A retrospective on the psychosocial aftermath of the 1984 Union Carbide methyl isocyanate release, which killed roughly 3,800 people immediately, up to 20,000 over time, and affected some 200,000 survivors. It documents PTSD, pathological grief, anxiety, depression and cognitive impairment alongside the intervention response, principally NIMHANS training of medical officers and counselling manuals for physicians, and draws lessons about integrating mental health into primary care after industrial disasters. The definitive corporate-negligence chemical disaster case, and a reminder of what is at stake when internal safety warnings at a chemical plant go unheeded.",
+  access: "Paywalled",
+  url: "https://link.springer.com/chapter/10.1007/978-3-032-02511-1_8",
+  pdf: ""
+},
+{
+  cat: "CBRNE",
+  title: "National Mental Health and Wellbeing Study of Police and Emergency Services (2016–2020): A Summary of the Three Phases",
+  meta: "Beyond Blue, with University of Western Australia, Roy Morgan Research & Whereto Research · 2020 · Beyond Blue (Australia)",
+  note: "The summary of the largest emergency-services mental health study ever run: one in three employees reports high or very high psychological distress against just over one in eight in the general population, one in ten current and one in four former employees screen positive for probable PTSD, suicidal thoughts run at more than double population rates and suicide plans at more than three times. Its central conclusion is the one that matters most here: poor workplace practices and culture were found to be as damaging to mental health as occupational trauma, three in four employees found the workers' compensation process detrimental to their recovery, and 49.2% doubted their organisation was genuinely committed to mental health. Self-stigma and fear of career consequences, not lack of services, were the dominant barriers to disclosure. Read as a map of what happens to a person when the institution that sent them into harm becomes the source of harm — the exact structure of whistleblower retaliation, measured at scale.",
+  access: "Free PDF",
+  url: "https://esf.com.au/wp-content/uploads/2021/06/Beyond-Blue-phase-three-report.pdf",
+  pdf: "https://esf.com.au/wp-content/uploads/2021/06/Beyond-Blue-phase-three-report.pdf"
+},
+{
+  cat: "CBRNE",
+  title: "A 20-Year Longitudinal Cohort Study of Post-Traumatic Stress Disorder in World Trade Center Responders",
+  meta: "Frank D. Mann, Monika A. Waszczuk, Sean A. P. Clouston et al. · 2025 · Nature Mental Health",
+  note: "The definitive long-run follow-up of responders to a mass-casualty toxic-exposure event: 12,822 responders and 81,298 repeated observations. Symptoms peaked more than a decade after exposure and then declined only modestly, with a median time to improvement of 8.88 years (95% CI 8.01–9.79) and roughly 10% still showing elevated symptoms at twenty years; symptom change tracked functional impairment and mental health service use. The delayed-peak trajectory is the argument against time-limited support windows — funders who scope whistleblower support at six or twelve months are budgeting against the wrong curve.",
+  access: "Paywalled",
+  url: "https://www.nature.com/articles/s44220-025-00419-1",
+  pdf: ""
+},
+
+/* ============ EXISTENTIAL RISK ============ */
+{
+  cat: "Existential risk",
+  title: "Climate anxiety in children and young people and their beliefs about government responses to climate change: a global survey",
+  meta: "Caroline Hickman, Elizabeth Marks, Panu Pihkala, Susan Clayton, R. Eric Lewandowski, Elouise E. Mayall, Britt Wray, Catriona Mellor & Lise van Susteren · 2021 · The Lancet Planetary Health 5(12): e863–e873",
+  note: "Survey of 10,000 people aged 16–25 across ten countries (1,000 each in Australia, Brazil, Finland, France, India, Nigeria, Philippines, Portugal, UK, USA). 59% were very or extremely worried, 84% at least moderately worried, over 45% said their feelings about climate change negatively affected daily functioning, and 75% said the future is frightening. The decisive result for this collection is institutional: respondents reported significantly more betrayal than reassurance by governments (mean 2.7 vs 2.22, p<0.0001), and betrayal correlated with distress and negative thoughts even after controlling for level of worry. That is the same causal structure whistleblowers describe — the harm comes not only from the threat itself but from watching the responsible institution fail to act and then deny the failure.",
+  access: "Open access",
+  url: "https://emu.edu/sustainability/docs/Climate%20Anxiety%20in%20Young%20People%20Hickman%20et%20al%202021.pdf",
+  pdf: "https://emu.edu/sustainability/docs/Climate%20Anxiety%20in%20Young%20People%20Hickman%20et%20al%202021.pdf"
+},
+{
+  cat: "Existential risk",
+  title: "Ecological grief as a mental health response to climate change-related loss",
+  meta: "Ashlee Cunsolo & Neville R. Ellis · 2018 · Nature Climate Change 8: 275–281",
+  note: "Names and evidences a form of grief that has no ritual, no recognised object and no social permission. Drawing on fieldwork with Inuit in Nunatsiavut, Labrador, and family farmers in the Australian Wheatbelt, the authors document grief for lost physical places, lost environmental knowledge (elders no longer able to read the ice or safely guide the young), and — crucially — anticipatory grief for futures already understood to be foreclosed. Farmers described internalising land degradation as personal failure. This is the best available account of mourning something that has not fully happened yet, which is precisely the state of a person who has read the internal risk assessment and cannot un-read it, and it establishes that such grief is a relational and cultural injury rather than an individual symptom.",
+  access: "Free PDF",
+  url: "https://www.uwosh.edu/sirt/wp-content/uploads/sites/86/2020/04/Cunsolo-and-Ellis-2018.pdf",
+  pdf: "https://www.uwosh.edu/sirt/wp-content/uploads/sites/86/2020/04/Cunsolo-and-Ellis-2018.pdf"
+},
+{
+  cat: "Existential risk",
+  title: "Anxiety and the Ecological Crisis: An Analysis of Eco-Anxiety and Climate Anxiety",
+  meta: "Panu Pihkala · 2020 · Sustainability 12(19): 7836",
+  note: "The clearest statement of the position that most eco-anxiety is non-clinical and should not be pathologised: it is a morally grounded response to a real threat, and the analytic task is to distinguish practical anxiety (which drives information-seeking and problem-solving) from paralysing anxiety, not to distinguish well from unwell. Pihkala separates emotional, existential, practical, paralysing and social forms, and identifies uncertainty, unpredictability and uncontrollability as the drivers. This is the theoretical backbone of the framing fight that whistleblowers lose in practice — an organisation that can recast correct alarm as a disorder wins the dispute without ever engaging the substance, and this paper supplies the counter-argument in citable form.",
+  access: "Open access",
+  url: "https://www.mdpi.com/2071-1050/12/19/7836",
+  pdf: "https://www.mdpi.com/2071-1050/12/19/7836/pdf"
+},
+{
+  cat: "Existential risk",
+  title: "A scoping review of the impact of eco-distress and coping with distress on the mental health experiences of climate scientists",
+  meta: "Elizabeth Marks & Lucy Calabria · 2024 · Frontiers in Psychology 15:1351428",
+  note: "Twenty publications on what it does to people to know the bad news first and professionally. In one included study, 61% of 92 IPCC scientists reported anxiety, grief or distress about climate change and 21% felt it frequently; frustration, sadness, anger and fear predominated. The review documents systematic emotional suppression justified by norms of objectivity (one scientist: \"I do not personalise it to the extent that other people do\"), a gap between the 81% who believe scientists should advocate and the 66% who do, fear of being dismissed as a \"tree hugger\", and relentless scrutiny and vilification from media, politicians and denialists. This is the closest published analogue to an AI safety or biosecurity researcher caught between duty to warn and the professional cost of warning.",
+  access: "Open access",
+  url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1351428/full",
+  pdf: ""
+},
+
+/* ============ HOLISTIC SECURITY ============ */
+{
+  cat: "Holistic security",
+  title: "Holistic Security: A Strategy Manual for Human Rights Defenders",
+  meta: "Tactical Technology Collective, with CVT, Front Line Defenders & Protection International · 2016",
+  note: "The reference text for this field. Treats psychosocial security as one of three co-equal pillars alongside physical and digital, via a four-step cycle: Prepare, Explore, Strategise, Act. Frames self-care as \"a subversive and political act of self-preservation\" — a useful framing for people who feel selfish attending to their own wellbeing. Available in 18+ languages.",
+  access: "Free PDF",
+  url: "https://holistic-security.tacticaltech.org/",
+  pdf: "https://holistic-security.tacticaltech.org/ckeditor_assets/attachments/71/hs_complete_singlepage.pdf"
+},
+{
+  cat: "Holistic security",
+  title: "Holistic Security Trainers' Manual",
+  meta: "Tactical Tech · 2016",
+  note: "Facilitation guidance for running holistic security processes with groups, including how to handle trauma responses that surface during risk-assessment exercises. Directly reusable if you ever run group sessions for cohorts of insiders.",
+  access: "Free PDF",
+  url: "https://holistic-security.tacticaltech.org/downloads.html",
+  pdf: "https://holistic-security.tacticaltech.org/ckeditor_assets/attachments/60/holisticsecurity_trainersmanual.pdf"
+},
+{
+  cat: "Holistic security",
+  title: "Workbook on Security: Practical Steps for Human Rights Defenders at Risk",
+  meta: "Front Line Defenders · 2011 (publication page dated 2016)",
+  note: "A fill-in workbook rather than a treatise: risk and vulnerability assessment, with Chapter 4 devoted to stress and wellbeing, plus 17 appendices on office and home security, detention, surveillance and device security. Its key argument here — stress degrades security judgment, so wellbeing is an operational control, not a nicety.",
+  access: "Free PDF",
+  url: "https://www.frontlinedefenders.org/en/resource-publication/workbook-security-practical-steps-human-rights-defenders-risk",
+  pdf: "https://www.frontlinedefenders.org/sites/default/files/workbook_eng_master.pdf"
+},
+{
+  cat: "Holistic security",
+  title: "\"Who in their right mind wants to put up with this?\" Resilience Strategies for a Sustainable Human Rights Movement",
+  meta: "World Organisation Against Torture (OMCT) · December 2022",
+  note: "Compiles practices from 23 OMCT member organisations working in hostile environments on organisational, not just individual, resilience — the argument that burnout is a structural failure of the movement rather than a personal weakness. The strongest guide here on the collective and organisational layer. Available in EN, FR, ES, AR, RU.",
+  access: "Free PDF",
+  url: "https://www.omct.org/en/resources/reports/psychosocial-support-a-guidebook-for-human-rights-defenders",
+  pdf: "https://www.omct.org/site-resources/legacy/Resilience-strategies_Guide_EN.pdf"
+},
+{
+  cat: "Holistic security",
+  title: "Resources for Wellbeing & Stress Management",
+  meta: "Front Line Defenders · ongoing collection",
+  note: "Gateway page collecting Capacitar International's wellbeing toolkit and emergency kits, plus security strategy guides for women defenders. A useful shortlist of body-based and somatic tools that require no clinician present.",
+  access: "Free web",
+  url: "https://www.frontlinedefenders.org/en/resources-wellbeing-stress-management",
+  pdf: ""
+},
+{
+  cat: "Holistic security",
+  title: "Rest & Respite Programme",
+  meta: "Front Line Defenders · ongoing",
+  note: "A funded temporary relocation and respite model for defenders at risk. Worth studying as a precedent if you design a rest offering for insiders post-disclosure, when the acute crisis has passed but the person cannot return to work.",
+  access: "Service",
+  url: "https://www.frontlinedefenders.org/en/programme/rest-respite",
+  pdf: ""
+},
+{
+  cat: "Holistic security",
+  title: "Psychological First Aid: Guidance for those supporting activists and advocates at risk",
+  meta: "Open Briefing · January 2023 · 10 languages",
+  note: "Covers the 24–72 hour window after a critical incident — exactly the window after a disclosure goes public or a person is fired and escorted out. Written for peers and organisational staff, not clinicians.",
+  access: "Free web",
+  url: "https://www.openbriefing.org/blog/psychological-first-aid-guidance/",
+  pdf: ""
+},
+{
+  cat: "Holistic security",
+  title: "Holistic Security Protocol for Human Rights Defenders",
+  meta: "Open Briefing · 2020–22 · 21+ languages",
+  note: "A commitment-style protocol that organisations adopt, covering physical safety, digital security and wellbeing together. Useful as a template if you want the supporting organisation itself to sign up to duty-of-care standards.",
+  access: "Free web",
+  url: "https://protocol.openbriefing.org/",
+  pdf: ""
+},
+{
+  cat: "Holistic security",
+  title: "Collective Protection: A guide for defenders at risk and their allies",
+  meta: "Open Briefing · EN/ES/PT",
+  note: "Reframes risk analysis and protection planning at the level of a community rather than an individual, on the premise that a defender's security is inseparable from their network's. Relevant precisely because AI and bio whistleblowers are usually isolated from the peer network this model assumes — a gap worth designing around.",
+  access: "Free web",
+  url: "https://openbriefing.gitbook.io/collection-protection/",
+  pdf: ""
+},
+{
+  cat: "Holistic security",
+  title: "What's the Point of Revolution if We Can't Dance?",
+  meta: "Jane Barry with Jelena Ždoranović · Urgent Action Fund · 2007",
+  note: "Draws on 600+ activists' accounts of sustaining themselves physically, emotionally and spiritually under chronic stress and trauma exposure. The richest qualitative evidence base on what actually helps people who have paid a high personal price for speaking out.",
+  access: "Free PDF",
+  url: "https://urgentactionfund.org/",
+  pdf: "https://urgentactionfund.org/wp-content/uploads/2023/09/WTPR-Final-Book.pdf"
+},
+{
+  cat: "Holistic security",
+  title: "Self-Care and Self-Defense Manual for Feminist Activists",
+  meta: "Marina Bernal et al. · Artemisa, Elige & CREA · 2006 (EN 2008)",
+  note: "The foundational text on activist self-care as political practice, built around reflective exercises covering body, emotion and safety across home, workplace and movement spaces. Dated in places, but still the most-cited source for the self-care and collective-care vocabulary the rest of the field uses.",
+  access: "Free PDF",
+  url: "https://www.genderit.org/",
+  pdf: "https://www.genderit.org/sites/default/files/self-care-brochure_0.pdf"
+},
+{
+  cat: "Holistic security",
+  title: "Ties That Bind: Organisational Security for Civil Society",
+  meta: "Zara Rahman (lead) · The Engine Room, for the Ford Foundation · March 2018",
+  note: "Research on how organisations actually adopt security practice, with three archetypes — Unaware, Learning, Mastering — and recommendations for funders and support providers. Read it as a diagnosis of why security advice fails to stick: mostly organisational culture and trust, not technical ignorance.",
+  access: "Free PDF",
+  url: "https://www.theengineroom.org/library/civil-society-digital-security-new-research/",
+  pdf: "https://www.theengineroom.org/wp-content/uploads/2018/03/Ties-that-Bind-Full-Report.pdf"
+},
+{
+  cat: "Holistic security",
+  title: "Digital Security Helpline",
+  meta: "Access Now · 24/7, free, 10 languages, two-hour response commitment",
+  note: "Emergency digital security support for activists, journalists and defenders targeted for their work — account compromise, device forensics, secure comms setup. The realistic first call for an at-risk individual who cannot afford a private incident-response firm. Confirm mandate fit for corporate-sector whistleblowers before referring.",
+  access: "Service",
+  url: "https://www.accessnow.org/help/",
+  pdf: ""
+},
+{
+  cat: "Holistic security",
+  title: "Source protection guides",
+  meta: "Freedom of the Press Foundation · updated through 2026",
+  note: "The most current practical guidance on secure disclosure mechanics: workplace-device and network telemetry, metadata hygiene, first-contact errors. \"Leaking on the clock\" is the single most useful piece for an employee who is still inside a company.",
+  access: "Free web",
+  url: "https://freedom.press/digisec/blog/source-protection/",
+  pdf: ""
+},
+
+/* ============ STAFF CARE ============ */
+{
+  cat: "Staff care",
+  title: "Compassion Fatigue, Vicarious Trauma, and Burnout: Infosheet for those supporting human rights defenders",
+  meta: "Open Briefing · 2021",
+  note: "Written for the supporters rather than the supported. Distinguishes compassion fatigue, vicarious trauma (a shift in worldview) and burnout, each with symptoms and organisational countermeasures. Short enough to give every intake worker on day one.",
+  access: "Free PDF",
+  url: "https://www.openbriefing.org/resources/compassion-fatigue-vicarious-trauma-and-burnout-infosheet-for-those-supporting-human-rights-defenders/",
+  pdf: "https://cdn.getshifter.co/4a482085de29c79f8c17c013d6ac4efeb0c184a9/uploads/Vicarious_trauma_infosheet.pdf"
+},
+{
+  cat: "Staff care",
+  title: "Understanding & Addressing Vicarious Trauma",
+  meta: "Dr Laurie Anne Pearlman & Lisa McKay · Headington Institute",
+  note: "Pearlman effectively defined the vicarious trauma construct, so this is the authoritative practitioner treatment — risk factors, symptoms, and both individual and organisational response strategies. The companion manager sheet answers the harder half: what managers and organisations should actually do.",
+  access: "Free PDF",
+  url: "https://headington-institute.org/blog/resource/understanding-vt-reading-course/",
+  pdf: "https://www.headington-institute.org/wp-content/uploads/2024/10/Module-Four-Understanding-Addressing-Vicarious-Trauma-Reading-Course-Module-Four.pdf"
+},
+{
+  cat: "Staff care",
+  title: "Vicarious Trauma: guidance for managers",
+  meta: "Headington Institute",
+  note: "The manager-facing companion sheet to the module above — concise, operational, and the right thing to attach to a supervision policy.",
+  access: "Free PDF",
+  url: "https://headington-institute.org/",
+  pdf: "https://www.headington-institute.org/wp-content/uploads/2020/06/R7-Vicarious-Trauma_-Managers-English.pdf"
+},
+{
+  cat: "Staff care",
+  title: "Activist Burnout Among Climate Justice Activists in Austria: An Interpretative Phenomenological Analysis",
+  meta: "Gavin Lord, Hilda Reilly & Henriette Löffler-Stastka · 2025 · Healthcare 13(16): 2045",
+  note: "Five in-depth interviews with climate justice activists, analysed by IPA. Burnout was driven by a felt existential emergency that made refusal unthinkable (\"how could I not act?\"), too few others willing to carry the load, and activism displacing all private life until the work that once gave meaning stopped giving joy. External repression compounded it: lawsuits, and police eviction of occupation sites that destroyed the community people were relying on to recover. Peer relationships were often instrumental rather than genuinely supportive, and isolation from non-activists was near-total. What helped was other activists explicitly granting permission to step back, and the realisation the movement would continue without one's own sacrifice — a directly reusable intervention for insiders convinced they are the last line of defence.",
+  access: "Open access",
+  url: "https://www.mdpi.com/2227-9032/13/16/2045",
+  pdf: "https://www.mdpi.com/2227-9032/13/16/2045/pdf"
+},
+{
+  cat: "Staff care",
+  title: "Kenya: Court orders Meta and Sama to provide proper medical, psychiatric and psychological care for Facebook content moderators",
+  meta: "Business & Human Rights Resource Centre · 2023 · case timeline, Kenya High Court ruling of 31 July 2023",
+  note: "Tracks the Nairobi litigation from the original 2022 suit by one dismissed moderator through to 184 claimants, and records the High Court's order that the respondent companies provide proper medical, psychiatric and psychological care to the petitioners and to other Facebook content moderators, alongside an injunction barring Meta from hiring replacement moderators in East Africa while the case is live. The timeline aggregates the underlying filings and company responses in one place. It matters because it is the first instance of a court treating psychological care for content-exposed workers as an enforceable duty rather than a discretionary benefit — a precedent worth citing when an AI lab's safety staff ask what they are owed.",
+  access: "Free web",
+  url: "https://www.business-humanrights.org/en/latest-news/kenya-court-orders-companies-incl-meta-to-provide-proper-medical-psychiatric-and-psychological-care-for-facebook-content-moderators/",
+  pdf: ""
+},
+{
+  cat: "Staff care",
+  title: "Behind the Screen: Content Moderation in the Shadows of Social Media",
+  meta: "Sarah T. Roberts · 2019 · Yale University Press",
+  note: "The foundational ethnography of commercial content moderation, built on interviews with workers from Silicon Valley to the Philippines, at boutique vendors and at the largest platforms. Roberts shows that an invisible workforce of over 100,000 people — not algorithms — carries the primary burden of screening harmful material, that they screen thousands of items a day, and that the arrangement is deliberately obscured from public view through outsourcing, contractor status and confidentiality obligations. The structural analysis, especially the way secrecy about the work compounds its psychological cost and prevents workers from explaining their distress to anyone outside, maps almost exactly onto AI-lab staff bound by NDAs.",
+  access: "Book",
+  url: "https://www.behindthescreen-book.com/",
+  pdf: ""
+},
+{
+  cat: "Staff care",
+  title: "Crimes Against Caring: Exploring the Risk of Secondary Traumatic Stress, Burnout, and Compassion Satisfaction Among Child Exploitation Investigators",
+  meta: "Patrick Q. Brady · 2016 · Journal of Police and Criminal Psychology 32",
+  note: "Survey of 433 Internet Crimes Against Children Task Force personnel — investigators and analysts who review abuse material as a job requirement. Nearly one in four scored simultaneously in the high range for secondary traumatic stress and burnout with low compassion satisfaction; risk was driven by frequency of exposure to disturbing material, low organisational support, and feeling overwhelmed by caseload, while strong social support and frequent positive coping were protective. The finding that organisational support, not exposure alone, separates the impaired from the resilient is the most actionable result in this literature for anyone designing care for people who cannot stop looking at harmful content.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1007/s11896-016-9223-8",
+  pdf: ""
+},
+];
+
+
+const ORDER = ["Start here","Clinical evidence","Moral injury","Program design","Peer support","Family impacts","Practical guides","AI sector","Biosecurity","CBRNE","Existential risk","Holistic security","Staff care"];
+const LABEL = {
+  "Start here":"Start here",
+  "Clinical evidence":"Clinical evidence base",
+  "Moral injury":"Moral injury: theory, measures, treatment",
+  "Program design":"Program design &amp; service models",
+  "Peer support":"Peer support",
+  "Family impacts":"Family &amp; secondary impacts",
+  "Practical guides":"Practical guides &amp; foundational books",
+  "AI sector":"The AI-sector ecosystem",
+  "Biosecurity":"Biosecurity, life sciences &amp; scientific integrity",
+  "CBRNE":"CBRNE: responder, incident &amp; exposed-worker evidence",
+  "Existential risk":"Existential risk, climate distress &amp; the researchers who carry it",
+  "Holistic security":"Holistic security &amp; wellbeing practice",
+  "Staff care":"Staff care &amp; vicarious trauma"
+};
+const BADGE = {
+  "Free PDF":"b-free","Open access":"b-free","Free web":"b-web","Paywalled":"b-pay","Book":"b-pay","Service":"b-svc"
+};
+
+let activeCat = null;
+let query = "";
+let readFilter = "all";
+const readSet = new Set();
+
+const chipsEl = document.getElementById("chips");
+const readChipsEl = document.getElementById("readchips");
+const listEl  = document.getElementById("list");
+const countEl = document.getElementById("count");
+
+function esc(s){return String(s).replace(/&(?!\w+;)/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function makeChip(label, value){
+  const b = document.createElement("button");
+  b.className = "chip";
+  b.type = "button";
+  b.innerHTML = label;
+  b.setAttribute("aria-pressed", String(activeCat === value));
+  b.onclick = () => { activeCat = (activeCat === value) ? null : value; render(); };
+  return b;
+}
+
+function renderProgress(){
+  const n = readSet.size, total = RESOURCES.length;
+  document.getElementById("pnum").textContent = n;
+  document.querySelector(".prog .of").textContent = "of " + total + " read";
+  document.getElementById("ppct").textContent = Math.round(100*n/total) + "%";
+  document.getElementById("pbar").style.width = (100*n/total) + "%";
+  document.getElementById("catprog").innerHTML = ORDER.map(c => {
+    const inCat = RESOURCES.filter(r => r.cat === c);
+    const done = inCat.filter(r => readSet.has(r.title)).length;
+    return '<div class="cp"><span class="cpname" title="' + LABEL[c] + '">' + LABEL[c] + '</span>'
+      + '<span class="cpbar"><i style="width:' + (inCat.length ? 100*done/inCat.length : 0) + '%"></i></span>'
+      + '<span class="cpn">' + done + '/' + inCat.length + '</span></div>';
+  }).join("");
+}
+
+function makeReadChip(label, value){
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = label;
+  b.setAttribute("aria-pressed", String(readFilter === value));
+  b.onclick = () => { readFilter = value; render(); };
+  return b;
+}
+
+function render(){
+  chipsEl.innerHTML = "";
+  chipsEl.appendChild(makeChip("All", null));
+  ORDER.forEach(c => chipsEl.appendChild(makeChip(LABEL[c], c)));
+
+  readChipsEl.innerHTML = "";
+  [["Everything","all"],["Unread","unread"],["Read","read"]].forEach(([l,v]) => readChipsEl.appendChild(makeReadChip(l,v)));
+
+  const q = query.trim().toLowerCase();
+  const hits = RESOURCES.filter(r => {
+    if (readFilter === "read" && !readSet.has(r.title)) return false;
+    if (readFilter === "unread" && readSet.has(r.title)) return false;
+    if (activeCat && r.cat !== activeCat) return false;
+    if (!q) return true;
+    return (r.title + " " + r.meta + " " + r.note + " " + r.access).toLowerCase().includes(q);
+  });
+
+  countEl.textContent = hits.length + " of " + RESOURCES.length + " resources";
+
+  listEl.innerHTML = "";
+  if (!hits.length){
+    listEl.innerHTML = '<p class="empty">Nothing matches that. Try a broader term.</p>';
+    return;
+  }
+
+  ORDER.forEach(cat => {
+    const group = hits.filter(r => r.cat === cat);
+    if (!group.length) return;
+    const h = document.createElement("h2");
+    h.innerHTML = LABEL[cat];
+    listEl.appendChild(h);
+    group.forEach(r => {
+      const d = document.createElement("div");
+      const isRead = readSet.has(r.title);
+      d.className = "card" + (isRead ? " read" : "");
+      let links = '<span class="badge ' + (BADGE[r.access]||"b-web") + '">' + esc(r.access) + '</span>';
+      links += '<a class="btn" href="' + r.url + '" target="_blank" rel="noopener">Open source</a>';
+      if (r.pdf) links += '<a class="btn btn-pdf" href="' + r.pdf + '" target="_blank" rel="noopener">Download PDF</a>';
+      const cbId = "cb" + Math.abs(r.title.split("").reduce((a,c)=>((a<<5)-a+c.charCodeAt(0))|0,0));
+      d.innerHTML =
+        '<input type="checkbox" id="' + cbId + '"' + (isRead ? " checked" : "") + ' aria-label="Mark as read">' +
+        '<div class="body">' +
+        '<h3><a href="' + r.url + '" target="_blank" rel="noopener">' + esc(r.title) + '</a></h3>' +
+        '<p class="meta">' + esc(r.meta) + '</p>' +
+        '<p class="note">' + esc(r.note) + '</p>' +
+        '<div class="links">' + links + '</div></div>';
+      d.querySelector("input").addEventListener("change", e => {
+        if (e.target.checked) readSet.add(r.title); else readSet.delete(r.title);
+        d.classList.toggle("read", e.target.checked);
+        renderProgress();
+        if (readFilter !== "all") render();
+      });
+      listEl.appendChild(d);
+    });
+  });
+}
+
+document.getElementById("q").addEventListener("input", e => { query = e.target.value; render(); });
+render();
+renderProgress();
+</script>
+</body>
+</html>
