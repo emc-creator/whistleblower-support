@@ -3,7 +3,7 @@
 {
   "name": "Whistleblower Psychosocial Support Library",
   "schemaVersion": 1,
-  "description": "Annotated reading library of 166 resources on psychosocial support for AI safety and biosecurity whistleblowers — clinical evidence, moral injury, program design models, peer support, the AI-sector ecosystem, biosecurity disclosure channels, the CBRNE and first-responder trauma evidence base, climate and existential-risk distress, content-moderation and enforced-silence research, holistic security practice, and staff care. Searchable and filterable, with direct PDF links where full text is free.",
+  "description": "Annotated reading library of 189 resources on psychosocial support for AI safety and biosecurity whistleblowers — clinical evidence, moral injury, program design models, peer support, the AI-sector ecosystem, biosecurity disclosure channels, the CBRNE and first-responder trauma evidence base, climate and existential-risk distress, content-moderation and enforced-silence research, holistic security practice, and staff care. Searchable and filterable, with direct PDF links where full text is free.",
   "mcpTools": [],
   "mcpServerNames": []
 }
@@ -136,12 +136,35 @@
   .card.read h3 a{text-decoration:line-through;text-decoration-thickness:1px}
   footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
   footer p{margin:0 0 9px}
+
+.fbinner select,.fbinner input[type=text],.fbinner input[type=email],.fbinner textarea{width:100%;box-sizing:border-box;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:14.5px/1.5 inherit;font-family:inherit;margin-bottom:10px}
+.fbinner textarea{resize:vertical}
+.fbinner input:focus,.fbinner textarea:focus,.fbinner select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.fbrow{display:flex;gap:10px;align-items:flex-start}
+.fbrow input{flex:1}
+.fbbtn{background:var(--accent);color:#F5EDE5;border:none;border-radius:9px;padding:10px 22px;font:700 14.5px inherit;font-family:inherit;cursor:pointer}
+.fbbtn:hover{filter:brightness(1.08)}
+.fbbtn:disabled{opacity:.55;cursor:default}
+.fixlink{font-size:12.5px;color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted);margin-left:4px;align-self:center}
+.fixlink:hover{color:var(--accent);border-color:var(--accent)}
+dialog#fbmodal{border:none;border-radius:16px;padding:0;max-width:620px;width:calc(100vw - 44px);background:var(--panel);color:inherit;box-shadow:0 12px 48px rgba(15,30,61,.35)}
+dialog#fbmodal::backdrop{background:rgba(15,30,61,.55)}
+.fbinner{padding:24px 26px;position:relative}
+.fbinner h2{margin:0 0 12px !important}
+.fbclose{position:absolute;top:14px;right:16px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted);font-family:inherit;padding:4px}
+.fbclose:hover{color:var(--accent)}
+.fbtop{flex-shrink:0;margin-top:10px;background:var(--accent);color:#F5EDE5;border:none;border-radius:99px;padding:10px 18px;font:700 13.5px 'Lato',sans-serif;cursor:pointer;white-space:nowrap}
+.fbtop:hover{filter:brightness(1.08)}
+dialog#fbmodal{margin:7vh auto auto}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>Psychosocial support for AI safety &amp; biosecurity whistleblowers</h1>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+<h1>Psychosocial support for AI safety &amp; biosecurity whistleblowers</h1>
+<button type="button" id="fabbtn" class="fbtop" aria-haspopup="dialog">Share feedback</button>
+</div>
   <p class="sub">An annotated reading library. Every title links out; where a free PDF exists, there is a direct download link beside it.</p>
   <div class="callout">
     <span class="lead">Four things worth knowing before you read</span>
@@ -156,7 +179,7 @@
 
 <div class="prog">
   <div class="head">
-    <div><span class="n" id="pnum">0</span> <span class="of">of 166 read</span></div>
+    <div><span class="n" id="pnum">0</span> <span class="of">of 189 read</span></div>
     <div class="pct" id="ppct">0%</div>
   </div>
   <div class="meter"><i id="pbar"></i></div>
@@ -179,6 +202,28 @@
 </footer>
 </div>
 
+<dialog id="fbmodal" aria-labelledby="fbtitle">
+<div class="fbinner">
+<button class="fbclose" id="fbclose" aria-label="Close">×</button>
+<h2 id="fbtitle" style="font-size:20px">Corrections, additions &amp; feedback</h2>
+  <p style="margin:0 0 6px;font-size:14.5px;color:var(--muted)">Suggest a paper that belongs here, report a broken link or a drifted annotation — or just share your thoughts on the site. Email is optional; feedback can be anonymous.</p>
+  <p style="margin:0 0 14px;font-size:13.5px;color:var(--accent);background:var(--accent-soft);padding:9px 12px;border-radius:8px"><b>Please do not include case details</b> or anything identifying about a disclosure — this box is for feedback about the library, not a way to seek help. If you need support, use the companion directory; in a crisis, use one of its entries with the Crisis line badge.</p>
+  <form id="fbform" novalidate>
+    <select id="fb_type" aria-label="Type of feedback">
+      <option value="Correction or addition">Correction or addition to the library</option>
+      <option value="General feedback">General feedback or opinion about the site</option>
+    </select>
+    <input type="text" id="fb_org" placeholder="Resource this is about (optional)" autocomplete="off">
+    <textarea id="fb_msg" rows="4" maxlength="2000" placeholder="Your comment, correction, or suggested addition…" required></textarea>
+    <input type="text" id="fb_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <div class="fbrow">
+      <input type="email" id="fb_email" placeholder="Email, only if you want a reply (optional)" autocomplete="off">
+      <button type="submit" class="fbbtn" id="fbsend">Send</button>
+    </div>
+    <p id="fbstatus" role="status" style="margin:10px 0 0;font-size:13.5px;color:var(--muted)"></p>
+  </form>
+</div>
+</dialog>
 <script>
 const RESOURCES = [
 
@@ -1509,6 +1554,215 @@ const RESOURCES = [
   pdf: ""
 },
 
+/* ============ SCIENTISTS & ENGINEERS ============ */
+{
+  cat: "Scientists & engineers",
+  title: "Suicide Rates by Industry and Occupation — National Vital Statistics System, United States, 2021",
+  meta: "Aaron L. Sussell, Cora Peterson et al. · 2023 · MMWR 72(50), CDC",
+  note: "The definitive occupational suicide dataset (49 states, 2021), and it contradicts the common claim that scientists are unusually suicide-prone: male suicide rates were 21.9 per 100,000 in life/physical/social science occupations and 16.1 in computer/mathematical occupations, versus 32.0 for all working-age civilian males and 65.6 in construction and extraction; female rates in both science groups (7.0 and 4.9) sat at or below the 8.0 female average. Scientists and engineers are, as occupational groups, at average-to-low baseline risk — the highest-risk fields are construction/extraction, farming/fishing/forestry, and other manual trades. For whistleblower support this reframes the problem correctly: elevated suicidality in a scientist whistleblower signals what retaliation and career destruction are doing to a low-baseline population, not an occupational predisposition — a crisis marker, not a trait.",
+  access: "Open access",
+  url: "https://www.cdc.gov/mmwr/volumes/72/wr/mm7250a2.htm",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Suicide Rates by Industry and Occupation — National Violent Death Reporting System, 32 States, 2016",
+  meta: "Cora Peterson, Aaron Sussell et al. · 2020 · MMWR 69(3), CDC",
+  note: "The earlier NVDRS-based analysis (32 states, 2016) shows the same pattern as the 2021 NVSS data: male suicide rates of 49.4 per 100,000 in construction/extraction versus 21.4 in life/physical/social science and 16.2 in computer/mathematical occupations, against a male study-population rate of 27.4. Two independent CDC surveillance systems, five years apart, both place scientific and technical occupations below the working-population average. Useful as the second data point when correcting the 'scientists die by suicide more' assumption in program design or advocacy materials — the claim does not survive contact with either dataset.",
+  access: "Open access",
+  url: "https://www.cdc.gov/mmwr/volumes/69/wr/mm6903a1.htm",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Work Organization and Mental Health Problems in PhD Students",
+  meta: "Katia Levecque, Frederik Anseel, Alain De Beuckelaer, Johan Van der Heyden & Lydia Gisle · 2017 · Research Policy 46(4): 868–879",
+  note: "Survey of 3,659 PhD students in Flanders, Belgium: 32% were at risk of having or developing a common psychiatric disorder (GHQ-12, 4+ symptoms) — significantly higher than matched comparison groups of highly educated general population (N=769), highly educated employees (N=592), and higher-education students (N=333), with roughly twice the odds of the highly educated employed comparison. Risk tracked organizational factors: work–family conflict, job demands and low control, closed supervisor leadership style, and perceived career prospects. Matters here because the research environment many technical whistleblowers come from is already a high-distress workplace with steep power asymmetries between trainee and supervisor — the same asymmetry that makes reporting a PI or lab so costly. King's College London hosts the accepted manuscript (CC BY-NC-ND).",
+  access: "Free PDF",
+  url: "https://kclpure.kcl.ac.uk/portal/en/publications/work-organization-and-mental-health-problems-in-phd-students/",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Evidence for a Mental Health Crisis in Graduate Education",
+  meta: "Teresa M. Evans, Lindsay Bira, Jazmin Beltran Gastelum, L. Todd Weiss & Nathan L. Vanderford · 2018 · Nature Biotechnology 36(3): 282–284",
+  note: "The most-cited 'crisis' paper: in a survey of 2,279 graduate students (mostly PhD, 26 countries), 41% scored moderate-to-severe on anxiety (GAD-7) and 39% on depression (PHQ-9) — the authors' headline claim is that graduate students are more than six times as likely to screen positive as general-population comparators. Important caveat for honest use: this was a social-media-recruited convenience sample, so the prevalence figures are best treated as an upper bound (see Keloharju et al. 2024 in this library for the registry-based corrective). Still the reference point for how the scientific workforce itself talks about its mental health, and for why distress is normalized rather than flagged in labs — a climate in which a whistleblower's deterioration can go unremarked.",
+  access: "Paywalled",
+  url: "https://www.nature.com/articles/nbt.4089",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Nature PhD Survey 2019 (full report)",
+  meta: "Elsie Lauchlan / Shift Learning, for Nature · 2019 · survey report (Nature 575: 403–406 feature by Chris Woolston)",
+  note: "Nature's biennial global survey, 6,320 usable responses: 36% of PhD students had sought help for anxiety or depression caused by their PhD; 21% reported bullying (perpetrator was the supervisor in 48% of those cases) and 21% reported discrimination or harassment — yet 74% remained satisfied with the decision to do a PhD. The supervisor-as-bully figure is the operative one for whistleblower support: the person a research trainee would normally report wrongdoing to is often the person the complaint concerns, which shapes both the decision to disclose and the isolation afterward.",
+  access: "Free PDF",
+  url: "https://collegedoctoral.ubfc.fr/wp-content/uploads/sites/41/2020/06/Nature_PhD_survey_2019_Report_v1_1.pdf",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "PhD Studies Hurt Mental Health, but Less than Previously Feared",
+  meta: "Matti Keloharju, Samuli Knüpfer, Dagmar Müller & Joacim Tåg · 2024 · Research Policy 53",
+  note: "The registry-based corrective to the survey literature: linking Swedish administrative healthcare, prescription and enrollment records (2005–2015), the authors find 6.7% of PhD students received care or medication for depression versus 5.6% of comparable master's graduates, and one completed suicide in 16,965 PhD student-year observations — prevalence roughly 40–45% of what screening-instrument surveys like Evans et al. imply, though difference-in-differences analysis attributes essentially the whole remaining gap causally to PhD enrollment itself. Epistemically important both ways: graduate school does measurably damage mental health, but the 'crisis' framing overstates baseline pathology. For supporters, it means a scientist whistleblower in acute distress is deviating from a healthier baseline than the crisis literature suggests — take the deterioration seriously as event-driven, not background noise. Author-hosted open copy.",
+  access: "Free PDF",
+  url: "https://jtag.se/pub/articles/2024-KeloharjuKnupferMullerTag_ResearchPolicy_PhDStudiesMentalHealth.pdf",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "The Fallout: What Happens to Whistleblowers and Those Accused but Exonerated of Scientific Misconduct?",
+  meta: "James S. Lubalin & Jennifer L. Matheson · 1999 · Science and Engineering Ethics 5(2): 229–250",
+  note: "The peer-reviewed distillation of the ORI-commissioned Research Triangle Institute surveys (the 1995 RTI report is elsewhere in this library): comparing whistleblowers in federal misconduct cases with scientists who were accused but exonerated, whistleblowers experienced more negative outcomes, and more severe ones, during the investigation period — only a minority of either group escaped adverse consequences entirely — with the stance of institutional and departmental officials a key determinant of how badly things went, and case notoriety and lawyering-up associated with greater harm. Old and based on modest self-report samples, but still nearly the only systematic empirical evidence on complainants in ORI processes. The finding that institutional response, not case merit, predicts damage is directly actionable for anyone advising a scientist about where and how to report.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1007/s11948-999-0014-9",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "The Voice of Experience",
+  meta: "Robert L. Sprague · 1998 · Science and Engineering Ethics 4(1): 33–44",
+  note: "Sprague reported psychopharmacologist Stephen Breuning's fabricated data on medication of intellectually disabled children in 1983 — a disclosure that led to the first US criminal conviction for research fraud — and then spent years under counter-scrutiny, with his own NIMH funding ending and, as he put it in an earlier essay title, found whistleblowing 'a very unpleasant avocation.' Here, a decade on, he examines misconduct cases explicitly from the whistleblower's perspective and argues whistleblowing is essential to scientific integrity despite what it costs the reporter. One of very few first-person, insider accounts by a senior scientist whistleblower in the life sciences; small-N by nature, but exactly the lived-experience texture the RTI survey statistics lack.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1007/s11948-998-0005-2",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Remembering Roger Boisjoly: He Tried to Stop Shuttle Challenger Launch",
+  meta: "Howard Berkes · 2012 · NPR, All Things Considered (6 Feb 2012)",
+  note: "Berkes interviewed the Morton Thiokol engineer repeatedly over 25 years; this obituary piece documents the psychological aftermath of the Challenger disclosure in Boisjoly's own recollections: after warning of O-ring failure in cold weather, being overruled, and then testifying candidly to the Rogers Commission, he was shunned by colleagues and his community, and a year on suffered disabling headaches — he moved boulders off his lawn all day just to be exhausted enough to sleep. On a therapist's advice he turned to public speaking, lecturing engineering students on ethics for nearly three decades, which he described as redemptive. The canonical engineer-whistleblower trajectory in miniature: the harm came after vindication, not before, and structured meaning-making work was the intervention that helped.",
+  access: "Free web",
+  url: "https://www.npr.org/transcripts/146490064",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "On Blacklisting in Science",
+  meta: "Michael J. Kuhar · 2008 · Science and Engineering Ethics 14(3)",
+  note: "A short piece by a senior neuroscientist naming blacklisting — quiet exclusion from grants, papers, collaborations and jobs — as an 'insidious, ethically problematic' practice in science, explicitly connecting it to the Lubalin & Matheson findings that both whistleblowers and exonerated accused suffer lasting professional and personal damage. It is a commentary rather than a study, but it is one of the few places the scientific literature admits that informal reputational punishment operates through the same peer-review and letter-writing machinery that runs normal science. Matters for support work because blacklisting is the mechanism by which a technical whistleblower's losses become permanent and invisible — nothing appealable ever happens, careers just stop.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1007/s11948-008-9082-5",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Mobbing: A Natural Fact",
+  meta: "Kenneth Westhues · 2007 · lecture, University of Graz (kwesthues.com)",
+  note: "Westhues, the sociologist who built the main case archive on workplace mobbing in academe, describes the elimination process by which a professor is collectively degraded and expelled: a herd mentality that allows no dissent, 'concerted verbal put-downs and symbolic, non-violent rituals of humiliation,' which — drawing on Heinz Leymann's original mobbing research — may kill the target through suicide or stress-induced cardiovascular disease. His broader case-study work (dozens of documented academic mobbings) repeatedly finds that dissenters and internal critics are prime targets. Essential frame for scientist whistleblowers because academic careers fuse identity, community and livelihood into one institution: mobbing explains why expulsion from a department is experienced as annihilation of self, not job loss — qualitative and case-based rather than epidemiological, and best read alongside the harder outcome data.",
+  access: "Free web",
+  url: "https://www.kwesthues.com/graz0701.htm",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "The Autism-Spectrum Quotient (AQ): Evidence from Asperger Syndrome/High-Functioning Autism, Males and Females, Scientists and Mathematicians",
+  meta: "Simon Baron-Cohen, Sally Wheelwright, Richard Skinner, Joanne Martin & Emma Clubley · 2001 · Journal of Autism and Developmental Disorders 31(1)",
+  note: "The paper that introduced the AQ, the standard self-report measure of autistic traits: autistic adults averaged 35.8 (SD 6.5) versus 16.4 (SD 6.3) in controls, and among Cambridge students, scientists scored significantly higher than humanities and social-science students, with mathematicians highest of all. This is the founding evidence that autistic traits concentrate in exactly the technical disciplines AI and biosecurity labs recruit from. A support program for technical whistleblowers should assume a meaningfully elevated base rate of autistic traits — diagnosed or not — in its client population.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1023/A:1005653411471",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Sex and STEM Occupation Predict Autism-Spectrum Quotient (AQ) Scores in Half a Million People",
+  meta: "Emily Ruzich, Carrie Allison, Bhismadev Chakrabarti, Paula Smith, Henry Musto, Howard Ring & Simon Baron-Cohen · 2015 · PLOS ONE 10(10): e0141229",
+  note: "The largest AQ dataset ever collected (n = 450,394): people in STEM occupations averaged AQ 21.92 versus 18.92 in non-STEM (d = 0.26), replicating the 2001 finding at population scale. The effect is real but modest — most STEM workers are not autistic, and the shift is a distributional one. It confirms that any service built for AI-lab and biosecurity insiders is serving a population with measurably elevated autistic traits, so neurodivergence-informed design is a base-rate issue rather than a niche accommodation.",
+  access: "Open access",
+  url: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0141229",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Premature mortality in autism spectrum disorder",
+  meta: "Tatja Hirvikoski, Ellenor Mittendorfer-Rutz, Marcus Boman, Henrik Larsson, Paul Lichtenstein & Sven Bölte · 2016 · British Journal of Psychiatry 208(3)",
+  note: "Swedish total-population registry study of 27,122 autistic people against 2.67 million matched controls: all-cause mortality odds were 2.56 times higher, with mean age at death 53.87 versus 70.20 years. Critically for this library, in autistic people without intellectual disability suicide was the standout cause of death, at OR 9.40 (95% CI 7.43–11.90) — roughly nine times the general-population risk in exactly the profile found in technical workforces. Whistleblowing is itself a known suicidality stressor; stacked on this baseline, suicide risk assessment cannot be an optional add-on for autistic clients from AI or bio labs.",
+  access: "Free PDF",
+  url: "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4C9260DB64DFC29AF945D32D1C15E8F2/S0007125000279385a.pdf/div-class-title-premature-mortality-in-autism-spectrum-disorder-div.pdf",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Risk markers for suicidality in autistic adults",
+  meta: "Sarah Cassidy, Louise Bradley, Rebecca Shaw & Simon Baron-Cohen · 2018 · Molecular Autism 9:42",
+  note: "In 164 autistic adults versus 169 general-population adults, 72% of the autistic group exceeded the psychiatric cutoff for suicide risk on the SBQ-R against 33% of controls, and — uniquely in the autistic group — camouflaging (effortful masking of autistic traits) and number of unmet support needs each independently predicted suicidality. Whistleblowing environments demand exactly the sustained impression management that camouflaging research identifies as toxic: investigations, legal strategy, and press contact all pressure a discloser to perform neurotypicality under scrutiny. Support that reduces masking demands (async text, an advocate who handles performative settings) is plausibly protective, not merely comfortable.",
+  access: "Open access",
+  url: "https://pureportal.coventry.ac.uk/en/publications/risk-markers-for-suicidality-in-autistic-adults/",
+  pdf: "https://pureportal.coventry.ac.uk/files/21551400/Binder1.pdf"
+},
+{
+  cat: "Scientists & engineers",
+  title: "\"Having All of Your Internal Resources Exhausted Beyond Measure and Being Left with No Clean-Up Crew\": Defining Autistic Burnout",
+  meta: "Dora M. Raymaker, Alan R. Teo, Nicole A. Steckler, et al. · 2020 · Autism in Adulthood 2(2)",
+  note: "Community-based participatory study (19 interviews plus autistic community sources) that produced the first formal definition of autistic burnout: chronic exhaustion, loss of skills, and reduced tolerance to stimulus lasting three months or more, caused by cumulative life stress and masking without adequate supports, and linked by participants to suicidal behavior. It is distinct from occupational burnout and from depression, and clinicians routinely misread it. A whistleblowing process — months of hypervigilance, masked performance in legal and media settings, loss of routine and community — is close to a purpose-built autistic burnout generator, and supporters need to recognize skill regression as burnout rather than decompensation or non-cooperation.",
+  access: "Open access",
+  url: "https://journals.sagepub.com/doi/full/10.1089/aut.2019.0079",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "'People like me don't get support': Autistic adults' experiences of support and treatment for mental health difficulties, self-injury and suicidality",
+  meta: "Louise Camm-Crosbie, Louise Bradley, Rebecca Shaw, Simon Baron-Cohen & Sarah Cassidy · 2019 · Autism 23(6)",
+  note: "Survey of 200 autistic adults on their experience of mental health care: dominant themes were falling between services (too able for autism services, too autistic for mainstream ones), professionals lacking autism knowledge, and being dismissed because articulate presentation was read as coping — with participants explicitly connecting untreated difficulties to self-injury and suicidality. This is the failure mode a whistleblower support program must design against: a fluent, high-performing lab scientist in crisis is precisely the client whom generic referral networks will judge to be fine. Vetting panel clinicians for genuine autism competence, not just willingness, is the actionable implication.",
+  access: "Open access",
+  url: "https://journals.sagepub.com/doi/full/10.1177/1362361318816053",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Investigating alexithymia in autism: A systematic review and meta-analysis",
+  meta: "Katie Kinnaird, Catherine Stewart & Kate Tchanturia · 2019 · European Psychiatry 55: 80–89",
+  note: "Meta-analysis of 15 studies: roughly 50% of autistic people met the threshold for alexithymia (difficulty identifying and describing one's own emotions) versus 4.9% of controls, a very large effect (d = 1.51 on total TAS scores; risk ratio 6.50). Alexithymia, not autism per se, drives much of the emotion-recognition difficulty attributed to autism. For whistleblower support this cuts two ways: standard talk therapy and crisis screening lean heavily on clients spontaneously naming feelings, so distress in an alexithymic engineer may surface as insomnia, somatic complaints, or rigid case-focus rather than reported sadness or fear — and flat verbal affect must never be mistaken for absence of suicidality.",
+  access: "Open access",
+  url: "https://www.cambridge.org/core/journals/european-psychiatry/article/investigating-alexithymia-in-autism-a-systematic-review-and-metaanalysis/06F8AA96D03679353022A52E6ACE2F50",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Insensitivity to social reputation in autism",
+  meta: "Keise Izuma, Kenji Matsumoto, Colin F. Camerer & Ralph Adolphs · 2011 · PNAS 108(42): 17302–17307",
+  note: "Experimental demonstration that neurotypical adults donated significantly more to charity when watched by an observer, while autistic adults' donations were unchanged by being observed — evidence of sharply reduced automatic reputation management, on a task where both groups' non-social performance improved under observation. This is the mechanism behind a pattern support organizations should expect: autistic employees may report wrongdoing where colleagues weigh reputational and social costs and stay silent, and may then be blindsided by retaliation dynamics that run on exactly the social-reputational machinery they do not spontaneously track. Small samples (as typical for this literature), but the core finding has conceptual replications in later reputation-management work.",
+  access: "Free PDF",
+  url: "https://authors.library.caltech.edu/records/d0pmj-qwm35",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "The Justice Sensitivity Inventory: Factorial Validity, Location in the Personality Facet Space, Demographic Pattern, and Normative Data",
+  meta: "Manfred Schmitt, Anna Baumert, Mario Gollwitzer & Jürgen Maes · 2010 · Social Justice Research 23(2–3)",
+  note: "The definitive psychometric statement of justice sensitivity as a stable personality trait with four perspectives — victim, observer, beneficiary, and perpetrator sensitivity — validated in a representative German sample of 2,510, and shown by regression to be irreducible to Big Five facets (demographics explained at most 1.4% of variance). Observer sensitivity — dwelling on injustices done to others and feeling compelled to act — is the plausible trait engine of many safety-motivated disclosures, and anecdotally maps onto both autistic moral phenotypes and AI-safety culture. Direct empirical links from justice sensitivity to whistleblowing propensity remain thin, so treat it as a well-validated construct with an inferred, not demonstrated, connection to disclosure behavior.",
+  access: "Paywalled",
+  url: "https://link.springer.com/article/10.1007/s11211-010-0115-2",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "The power of moral concerns in predicting whistleblowing decisions",
+  meta: "James A. Dungan, Liane Young & Adam Waytz · 2019 · Journal of Experimental Social Psychology 85: 103848",
+  note: "Using the 2010 U.S. Merit Principles Survey (n = 42,020 federal employees) plus an experiment, the authors show that moral concern for others predicted actual whistleblowing (odds ratio 1.32 per unit) while loyalty concerns predicted silence — and these moral variables explained more unique variance than organizational or situational factors, including fear of retaliation. Whistleblowing is fundamentally a fairness-versus-loyalty tradeoff, and people who resolve it toward fairness are disproportionately those whose moral cognition weights impartial principles over group ties — a description that fits rule-oriented, justice-sensitive technical staff. Support and counseling framings that appeal to loyalty repair (\"rebuilding trust with the team\") may simply miss how these clients process what they did and why.",
+  access: "Free PDF",
+  url: "https://moralitylab.bc.edu/wp-content/uploads/sites/192/2019/07/1-s2.0-S0022103118306619-main.pdf",
+  pdf: "https://moralitylab.bc.edu/wp-content/uploads/sites/192/2019/07/1-s2.0-S0022103118306619-main.pdf"
+},
+{
+  cat: "Scientists & engineers",
+  title: "Adapting cognitive behaviour therapy for adults with autism: a lived experience-led consultation with specialist psychological therapists",
+  meta: "Simon Riches, Neil Hammond, Marilla Bianco, Carolina Fialho & James Acland · 2023 · The Cognitive Behaviour Therapist 16: e13",
+  note: "Lived-experience-led qualitative study of specialist therapists (n = 8) cataloguing the concrete adaptations that make CBT work for autistic adults: literal language without metaphor, visual and written materials, explicit emotional-literacy support, sensory accommodations, slower pacing, high consistency, and using special interests for engagement. Consistent with the wider adapted-CBT literature (NICE recommends adapted delivery, though RCT evidence in autistic adults remains modest). For a clinician panel serving technical whistleblowers, this is effectively a screening checklist: a therapist who cannot describe how they adapt structure, language, and sensory environment is not equipped for a large fraction of this client base.",
+  access: "Open access",
+  url: "https://www.cambridge.org/core/journals/the-cognitive-behaviour-therapist/article/adapting-cognitive-behaviour-therapy-for-adults-with-autism-a-lived-experienceled-consultation-with-specialist-psychological-therapists/2E3705B2AAE7039A8C2DA549A10F546A",
+  pdf: ""
+},
+{
+  cat: "Scientists & engineers",
+  title: "Sensory Processing Sensitivity in the context of Environmental Sensitivity: A critical review and development of research agenda",
+  meta: "Corina U. Greven, Francesca Lionetti, Charlotte Booth, Elaine Aron, et al. · 2019 · Neuroscience & Biobehavioral Reviews 98: 287–305",
+  note: "The most rigorous review of the \"highly sensitive person\" construct (sensory processing sensitivity), co-authored by sympathetic and skeptical researchers: SPS correlates moderately with neuroticism yet is not statistically reducible to existing personality traits; one twin study puts heritability at 47%; but the scale's negatively-phrased items, unclear biological mechanism, and thin longitudinal evidence leave the construct genuinely contested. Included deliberately: program language about \"sensitive\" people will attract self-identified HSPs, and staff should know that SPS is a real but debated temperament dimension in the general population — not a clinical diagnosis, and not the same thing as autistic sensory processing differences, which have a separate and stronger evidence base.",
+  access: "Free PDF",
+  url: "https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1827&context=psy-research",
+  pdf: "https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1827&context=psy-research"
+},
+
 /* ============ HOLISTIC SECURITY ============ */
 {
   cat: "Holistic security",
@@ -1704,7 +1958,7 @@ const RESOURCES = [
 ];
 
 
-const ORDER = ["Start here","Clinical evidence","Moral injury","Program design","Peer support","Family impacts","Practical guides","AI sector","Biosecurity","CBRNE","Existential risk","Holistic security","Staff care"];
+const ORDER = ["Start here","Clinical evidence","Moral injury","Program design","Peer support","Family impacts","Practical guides","AI sector","Biosecurity","CBRNE","Existential risk","Scientists & engineers","Holistic security","Staff care"];
 const LABEL = {
   "Start here":"Start here",
   "Clinical evidence":"Clinical evidence base",
@@ -1717,6 +1971,7 @@ const LABEL = {
   "Biosecurity":"Biosecurity, life sciences &amp; scientific integrity",
   "CBRNE":"CBRNE: responder, incident &amp; exposed-worker evidence",
   "Existential risk":"Existential risk, climate distress &amp; the researchers who carry it",
+  "Scientists & engineers":"Scientists, engineers &amp; neurodivergent minds",
   "Holistic security":"Holistic security &amp; wellbeing practice",
   "Staff care":"Staff care &amp; vicarious trauma"
 };
@@ -1807,6 +2062,7 @@ function render(){
       let links = '<span class="badge ' + (BADGE[r.access]||"b-web") + '">' + esc(r.access) + '</span>';
       links += '<a class="btn" href="' + r.url + '" target="_blank" rel="noopener">Open source</a>';
       if (r.pdf) links += '<a class="btn btn-pdf" href="' + r.pdf + '" target="_blank" rel="noopener">Download PDF</a>';
+      links += '<a class="fixlink" href="#feedback" data-fix="' + esc(r.title).replace(/"/g,'&quot;') + '">Suggest a fix</a>';
       const cbId = "cb" + Math.abs(r.title.split("").reduce((a,c)=>((a<<5)-a+c.charCodeAt(0))|0,0));
       d.innerHTML =
         '<input type="checkbox" id="' + cbId + '"' + (isRead ? " checked" : "") + ' aria-label="Mark as read">' +
@@ -1829,6 +2085,49 @@ function render(){
 document.getElementById("q").addEventListener("input", e => { query = e.target.value; render(); });
 render();
 renderProgress();
+
+/* ---------- feedback box ---------- */
+const FEEDBACK_ENDPOINT = ["https://formsubmit.co/ajax/", "erikamariec", String.fromCharCode(64), "pm.me"].join("");
+document.getElementById("list").addEventListener("click", ev => {
+  const a = ev.target.closest("a.fixlink");
+  if (!a) return;
+  ev.preventDefault();
+  document.getElementById("fb_org").value = a.dataset.fix || "";
+  fbmodal.showModal();
+  document.getElementById("fb_msg").focus();
+});
+
+const fbmodal = document.getElementById("fbmodal");
+document.getElementById("fabbtn").addEventListener("click", () => fbmodal.showModal());
+document.getElementById("fbclose").addEventListener("click", () => fbmodal.close());
+fbmodal.addEventListener("click", ev => { if (ev.target === fbmodal) fbmodal.close(); });
+document.getElementById("fbform").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const st = document.getElementById("fbstatus"), btn = document.getElementById("fbsend");
+  const msg = document.getElementById("fb_msg").value.trim();
+  if (document.getElementById("fb_hp").value) return;
+  if (!msg){ st.textContent = "Write a comment first."; return; }
+  if (!FEEDBACK_ENDPOINT){ st.textContent = "The comment box is not connected yet — please check back soon."; return; }
+  btn.disabled = true; st.textContent = "Sending\u2026";
+  try {
+    const r = await fetch(FEEDBACK_ENDPOINT, {
+      method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        _subject: "[library] " + document.getElementById("fb_type").value,
+        _template: "table",
+        _captcha: "false",
+        type: document.getElementById("fb_type").value,
+        entry: document.getElementById("fb_org").value.trim(),
+        comment: msg,
+        email: document.getElementById("fb_email").value.trim(),
+        page: "library"
+      })
+    });
+    if (r.ok){ st.textContent = "Thank you — received."; document.getElementById("fbform").reset(); }
+    else { st.textContent = "That did not go through. You can try again in a moment."; }
+  } catch(e){ st.textContent = "That did not go through. You can try again in a moment."; }
+  btn.disabled = false;
+});
 </script>
 </body>
 </html>
